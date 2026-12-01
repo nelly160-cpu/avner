@@ -263,24 +263,23 @@ function tfinish(){
  const wa=S.phone?`<a class="main wa" href="${waLink(rec)}" target="_blank" rel="noopener">📲 לשלוח את התוצאות בוואטסאפ</a>`:'';
  app.innerHTML=`<div class="emo">💐</div><h1 class="c">סיימת את המבדק!</h1><p class="c" style="font-size:1.2rem">כל הכבוד על ההשקעה${S.name?', '+esc(S.name):''}!</p>
  <div class="score"><div><span>חשבון</span><b>${of(rec.m)}</b></div><div><span>קריאה</span><b>${of(rec.r)}</b></div><div><span>שמות של תמונות</span><b>${of(rec.n)}</b></div></div>
- ${wa}<p class="msg" id="send">${S.email?'שולח את התוצאות במייל…':''}</p><button class="main alt" data-a="home">חזרה למסך הראשי</button>`;
+ ${wa}<p class="msg" id="send">${okHook(S.email)?'שולח את התוצאות במייל…':''}</p><button class="main alt" data-a="home">חזרה למסך הראשי</button>`;
  scrollTo(0,0);
- if(S.email)post(rec).then(ok=>{ok=ok===true;rec.sent=ok;save();const e=$('#send');if(e){e.className='msg'+(ok?' ok':'');e.textContent=ok?'התוצאות נשלחו במייל ✓':'התוצאות נשמרו, וישלחו במייל בפעם הבאה'}})}
+ if(okHook(S.email))post(rec).then(ok=>{rec.sent=ok;save();const e=$('#send');if(e){e.className='msg'+(ok?' ok':'');e.textContent=ok?'התוצאות נשלחו במייל ✓':'התוצאות נשמרו, וישלחו במייל בפעם הבאה'}})}
 
 /* ---------- sending ---------- */
 const waLink=rec=>`https://wa.me/${S.phone.replace(/\D/g,'').replace(/^0/,'972')}?text=${encodeURIComponent('תוצאות המבדק'+(S.name?' של '+S.name:'')+':\n'+rec.text)}`;
-async function post(rec){if(!S.email)return false;
- const body={_subject:'תוצאות מבדק – '+(S.name?S.name+' – ':'')+fmtD(rec.date||new Date().toISOString()),_template:'table',_captcha:'false'};
- rec.pairs.forEach(([k,v])=>{body[k]=v});
- try{const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(S.email),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
-  const j=await r.json().catch(()=>({}));if(/activat/i.test(j.message||''))return 'act';return r.ok&&String(j.success)==='true'}catch(e){return false}}
-async function flushOut(){let ch=false;for(const r of S.hist)if(!r.sent&&S.email){r.sent=(await post(r))===true;ch=ch||r.sent}if(ch)save()}
+const okHook=u=>/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u||'');
+async function post(rec){if(!okHook(S.email))return false;
+ const body={token:'daily-practice',subject:'תוצאות מבדק – '+(S.name?S.name+' – ':'')+fmtD(rec.date||new Date().toISOString()),pairs:rec.pairs};
+ try{const r=await fetch(S.email,{method:'POST',body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));return j.ok===true}catch(e){return false}}
+async function flushOut(){let ch=false;for(const r of S.hist)if(!r.sent&&okHook(S.email)){r.sent=await post(r);ch=ch||r.sent}if(ch)save()}
 
 /* ---------- settings ---------- */
 function settings(){SAY='';
  app.innerHTML=top('הגדרות')+`<div class="set">
  <label for="s-name">שם לברכה במסך הראשי</label><input id="s-name" value="${esc(S.name)}">
- <label for="s-email">מייל לקבלת תוצאות המבדקים</label><input id="s-email" type="email" dir="ltr" inputmode="email" value="${esc(S.email)}" placeholder="name@example.com">
+ <label for="s-email">כתובת לשליחת התוצאות במייל (Google Apps Script)</label><input id="s-email" type="url" dir="ltr" value="${esc(S.email)}" placeholder="https://script.google.com/macros/s/…/exec">
  <label for="s-phone">מספר וואטסאפ לקבלת תוצאות</label><input id="s-phone" type="tel" dir="ltr" inputmode="tel" value="${esc(S.phone)}" placeholder="050-1234567">
  <label for="s-n">כמה תרגילים צריך לפתור כדי לפתוח מבדק</label><select id="s-n">${[20,30,40,60,80,100].map(v=>`<option ${v===S.unlockN?'selected':''}>${v}</option>`).join('')}</select>
  <label for="s-lv">רמת החשבון</label><select id="s-lv">${LV.map((l,i)=>`<option value="${i+1}" ${S.level===i+1?'selected':''}>${l}</option>`).join('')}</select>
@@ -288,7 +287,7 @@ function settings(){SAY='';
  <button class="main" data-a="ssave">שמירה</button><p class="msg" id="smsg"></p>
  <button class="main alt" data-a="stest">לשלוח מייל ניסיון</button>
  <button class="main alt" data-a="slink">ליצור קישור הגדרה לטלפון אחר</button><p class="sub" id="lbox" style="overflow-wrap:anywhere;direction:ltr;text-align:left"></p>
- <div class="note">בפעם הראשונה ששולחים לכתובת מייל חדשה, מגיע אליה מייל מ־FormSubmit עם כפתור Activate. לוחצים עליו פעם אחת, ומאז התוצאות מגיעות אוטומטית. מבדק שלא נשלח יישלח בפעם הבאה שהאפליקציה נפתחת.</div>
+ <div class="note">התוצאות נשלחות דרך סקריפט בחשבון Google שלך, מה־Gmail שלך אלייך, ונרשמות גם בגיליון Google. מבדק שלא נשלח יישלח בפעם הבאה שהאפליקציה נפתחת.</div>
  <h2>היסטוריית מבדקים</h2>${S.hist.length?S.hist.slice().reverse().map(r=>`<details><summary>${fmtD(r.date)} · ${r.sent?'נשלח במייל ✓':'לא נשלח במייל'}</summary><pre>${esc(r.text)}</pre></details>`).join(''):'<p class="sub">עדיין אין מבדקים.</p>'}
  <p class="sub">תרגילים מאז המבדק האחרון: ${S.since} · סך הכול: ${S.total}</p>
  <button class="main alt" data-a="unlock">לפתוח מבדק עכשיו (לבדיקה)</button>
@@ -326,9 +325,9 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!
  case 'tresume':tnext();break;
  case 'settings':go(settings);break;
  case 'ssave':ssave();break;
- case 'stest':{ssave();const m=$('#smsg');if(!S.email){m.className='msg no';m.textContent='צריך קודם להזין כתובת מייל';break}
+ case 'stest':{ssave();const m=$('#smsg');if(!okHook(S.email)){m.className='msg no';m.textContent='צריך להזין כתובת סקריפט תקינה';break}
   m.className='msg';m.textContent='שולח…';const ok=await post({pairs:[['בדיקה','זהו מייל ניסיון מאפליקציית האימון היומי']]});
-  m.className='msg'+(ok?' ok':'');m.textContent=ok==='act'?'כמעט! נשלח אלייך מייל מ־FormSubmit עם כפתור Activate Form. לחצי עליו, ואז שלחי מייל ניסיון שוב.':ok?'נשלח ✓ כדאי לבדוק את תיבת הדואר':'לא נשלח. בדקי את החיבור לאינטרנט ונסי שוב.';break}
+  m.className='msg'+(ok?' ok':' no');m.textContent=ok?'נשלח ✓ כדאי לבדוק את תיבת הדואר':'לא נשלח. בדקי שהכתובת הועתקה במלואה ושהסקריפט פורסם עם גישה ל־Anyone.';break}
  case 'slink':{ssave();const u=location.origin+location.pathname+'#s='+btoa(unescape(encodeURIComponent(JSON.stringify({name:S.name,email:S.email,phone:S.phone,level:S.level,unlockN:S.unlockN,size:S.size}))));
   $('#lbox').textContent=u;const m=$('#smsg');try{await navigator.clipboard.writeText(u);m.className='msg ok';m.textContent='הקישור הועתק ✓ אפשר להדביק ולשלוח'}catch(x){m.className='msg';m.textContent='העתיקי את הקישור שמופיע למטה'}break}
  case 'unlock':S.since=Math.max(S.since,S.unlockN);save();go(home);break;
