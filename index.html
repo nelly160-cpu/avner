@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -286,6 +287,7 @@ function settings(){SAY='';
  <label for="s-size">גודל האותיות</label><select id="s-size">${['רגיל','גדול','גדול מאוד'].map((l,i)=>`<option value="${i+1}" ${S.size===i+1?'selected':''}>${l}</option>`).join('')}</select></div>
  <button class="main" data-a="ssave">שמירה</button><p class="msg" id="smsg"></p>
  <button class="main alt" data-a="stest">לשלוח מייל ניסיון</button>
+ <button class="main alt" data-a="slink">ליצור קישור הגדרה לטלפון אחר</button><p class="sub" id="lbox" style="overflow-wrap:anywhere;direction:ltr;text-align:left"></p>
  <div class="note">בפעם הראשונה ששולחים לכתובת מייל חדשה, מגיע אליה מייל מ־FormSubmit עם כפתור Activate. לוחצים עליו פעם אחת, ומאז התוצאות מגיעות אוטומטית. מבדק שלא נשלח יישלח בפעם הבאה שהאפליקציה נפתחת.</div>
  <h2>היסטוריית מבדקים</h2>${S.hist.length?S.hist.slice().reverse().map(r=>`<details><summary>${fmtD(r.date)} · ${r.sent?'נשלח במייל ✓':'לא נשלח במייל'}</summary><pre>${esc(r.text)}</pre></details>`).join(''):'<p class="sub">עדיין אין מבדקים.</p>'}
  <p class="sub">תרגילים מאז המבדק האחרון: ${S.since} · סך הכול: ${S.total}</p>
@@ -327,10 +329,13 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!
  case 'stest':{ssave();const m=$('#smsg');if(!S.email){m.className='msg no';m.textContent='צריך קודם להזין כתובת מייל';break}
   m.className='msg';m.textContent='שולח…';const ok=await post({pairs:[['בדיקה','זהו מייל ניסיון מאפליקציית האימון היומי']]});
   m.className='msg'+(ok?' ok':' no');m.textContent=ok?'נשלח ✓ כדאי לבדוק את תיבת הדואר':'לא נשלח. אם זו הפעם הראשונה, חפשי במייל הודעת Activate מ־FormSubmit (גם בספאם).';break}
+ case 'slink':{ssave();const u=location.origin+location.pathname+'#s='+btoa(unescape(encodeURIComponent(JSON.stringify({name:S.name,email:S.email,phone:S.phone,level:S.level,unlockN:S.unlockN,size:S.size}))));
+  $('#lbox').textContent=u;const m=$('#smsg');try{await navigator.clipboard.writeText(u);m.className='msg ok';m.textContent='הקישור הועתק ✓ אפשר להדביק ולשלוח'}catch(x){m.className='msg';m.textContent='העתיקי את הקישור שמופיע למטה'}break}
  case 'unlock':S.since=Math.max(S.since,S.unlockN);save();go(home);break;
  case 'reset':app.innerHTML=top('איפוס')+`<p style="font-size:1.15rem">למחוק את כל ההתקדמות וההיסטוריה? (ההגדרות נשמרות)</p><button class="main" style="background:var(--no)" data-a="resetyes">כן, למחוק</button><button class="main alt" data-a="settings">ביטול</button>`;break;
  case 'resetyes':Object.assign(S,{total:0,since:0,pr:Object.assign({},D.pr),hist:[],rdone:[]});save();go(home);break;
  }});
+try{const h=location.hash;if(h.startsWith('#s=')){const o=JSON.parse(decodeURIComponent(escape(atob(h.slice(3)))));['name','email','phone'].forEach(k=>{if(typeof o[k]==='string')S[k]=o[k]});['level','unlockN','size'].forEach(k=>{if(+o[k])S[k]=+o[k]});save();history.replaceState(null,'',location.pathname)}}catch(e){}
 applySize();home();flushOut();
 }
 </script>
