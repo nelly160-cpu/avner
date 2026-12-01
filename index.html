@@ -265,7 +265,7 @@ function tfinish(){
  <div class="score"><div><span>חשבון</span><b>${of(rec.m)}</b></div><div><span>קריאה</span><b>${of(rec.r)}</b></div><div><span>שמות של תמונות</span><b>${of(rec.n)}</b></div></div>
  ${wa}<p class="msg" id="send">${S.email?'שולח את התוצאות במייל…':''}</p><button class="main alt" data-a="home">חזרה למסך הראשי</button>`;
  scrollTo(0,0);
- if(S.email)post(rec).then(ok=>{rec.sent=ok;save();const e=$('#send');if(e){e.className='msg'+(ok?' ok':'');e.textContent=ok?'התוצאות נשלחו במייל ✓':'התוצאות נשמרו, וישלחו במייל בפעם הבאה'}})}
+ if(S.email)post(rec).then(ok=>{ok=ok===true;rec.sent=ok;save();const e=$('#send');if(e){e.className='msg'+(ok?' ok':'');e.textContent=ok?'התוצאות נשלחו במייל ✓':'התוצאות נשמרו, וישלחו במייל בפעם הבאה'}})}
 
 /* ---------- sending ---------- */
 const waLink=rec=>`https://wa.me/${S.phone.replace(/\D/g,'').replace(/^0/,'972')}?text=${encodeURIComponent('תוצאות המבדק'+(S.name?' של '+S.name:'')+':\n'+rec.text)}`;
@@ -273,8 +273,8 @@ async function post(rec){if(!S.email)return false;
  const body={_subject:'תוצאות מבדק – '+(S.name?S.name+' – ':'')+fmtD(rec.date||new Date().toISOString()),_template:'table',_captcha:'false'};
  rec.pairs.forEach(([k,v])=>{body[k]=v});
  try{const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(S.email),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
-  const j=await r.json().catch(()=>({}));return r.ok&&String(j.success)==='true'}catch(e){return false}}
-async function flushOut(){let ch=false;for(const r of S.hist)if(!r.sent&&S.email){r.sent=await post(r);ch=ch||r.sent}if(ch)save()}
+  const j=await r.json().catch(()=>({}));if(/activat/i.test(j.message||''))return 'act';return r.ok&&String(j.success)==='true'}catch(e){return false}}
+async function flushOut(){let ch=false;for(const r of S.hist)if(!r.sent&&S.email){r.sent=(await post(r))===true;ch=ch||r.sent}if(ch)save()}
 
 /* ---------- settings ---------- */
 function settings(){SAY='';
@@ -328,7 +328,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!
  case 'ssave':ssave();break;
  case 'stest':{ssave();const m=$('#smsg');if(!S.email){m.className='msg no';m.textContent='צריך קודם להזין כתובת מייל';break}
   m.className='msg';m.textContent='שולח…';const ok=await post({pairs:[['בדיקה','זהו מייל ניסיון מאפליקציית האימון היומי']]});
-  m.className='msg'+(ok?' ok':' no');m.textContent=ok?'נשלח ✓ כדאי לבדוק את תיבת הדואר':'לא נשלח. אם זו הפעם הראשונה, חפשי במייל הודעת Activate מ־FormSubmit (גם בספאם).';break}
+  m.className='msg'+(ok?' ok':'');m.textContent=ok==='act'?'כמעט! נשלח אלייך מייל מ־FormSubmit עם כפתור Activate Form. לחצי עליו, ואז שלחי מייל ניסיון שוב.':ok?'נשלח ✓ כדאי לבדוק את תיבת הדואר':'לא נשלח. בדקי את החיבור לאינטרנט ונסי שוב.';break}
  case 'slink':{ssave();const u=location.origin+location.pathname+'#s='+btoa(unescape(encodeURIComponent(JSON.stringify({name:S.name,email:S.email,phone:S.phone,level:S.level,unlockN:S.unlockN,size:S.size}))));
   $('#lbox').textContent=u;const m=$('#smsg');try{await navigator.clipboard.writeText(u);m.className='msg ok';m.textContent='הקישור הועתק ✓ אפשר להדביק ולשלוח'}catch(x){m.className='msg';m.textContent='העתיקי את הקישור שמופיע למטה'}break}
  case 'unlock':S.since=Math.max(S.since,S.unlockN);save();go(home);break;
