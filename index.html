@@ -113,7 +113,7 @@ const SAYOP={add:'ועוד',sub:'פחות',mul:'כפול',div:'חלקי'};
 
 /* ---------- state ---------- */
 const K='abba-train-v1';
-const D={name:'',email:'',phone:'',unlockN:40,level:1,size:1,total:0,since:0,pr:{mq:0,mo:0,rq:0,ro:0,nq:0,no:0,games:0},hist:[],rdone:[]};
+const D={name:'',email:'',phone:'',unlockN:40,level:1,auto:1,streak:0,size:1,total:0,since:0,pr:{mq:0,mo:0,rq:0,ro:0,nq:0,no:0,games:0},hist:[],rdone:[]};
 let S;
 try{S=Object.assign(JSON.parse(JSON.stringify(D)),JSON.parse(localStorage.getItem(K)||'{}'));S.pr=Object.assign({},D.pr,S.pr)}catch(e){S=JSON.parse(JSON.stringify(D))}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
@@ -175,10 +175,13 @@ function genQ(op,lv){
  for(const c of shuf([ans+1,ans-1,ans+2,ans-2,ans+10,ans-10,op==='mul'?ans+a:ans+3,op==='mul'?ans-a:ans-3]))if(c>=0&&set.size<4)set.add(c);
  return{op,a,b,ans,opts:shuf([...set]),txt:`${a} ${OPS[op]} ${b} = ?`,say:`${a} ${SAYOP[op]} ${b}`}}
 function math(){SAY='';
- app.innerHTML=top('חשבון')+`<p>רמת קושי:</p><div class="row">${LV.map((l,i)=>`<button class="pill ${S.level===i+1?'on':''}" data-a="lv" data-v="${i+1}">${l}</button>`).join('')}</div>
- <p>מה נתרגל?</p><div class="list">${Object.keys(OPN).map(k=>`<button class="opt tx" data-a="mstart" data-v="${k}"><span dir="ltr">${k==='mix'?'＋−×÷':OPS[k]}</span>&nbsp;&nbsp;${OPN[k]}</button>`).join('')}</div>`}
+ app.innerHTML=top('חשבון')+`<p>מה נתרגל?</p><div class="list">${Object.keys(OPN).map(k=>`<button class="opt tx" data-a="mstart" data-v="${k}"><span dir="ltr">${k==='mix'?'＋−×÷':OPS[k]}</span>&nbsp;&nbsp;${OPN[k]}</button>`).join('')}</div>`}
 function mstart(op){V={op,i:0,n:10,ok:0};mnext()}
-function mnext(){if(V.i>=V.n)return finished('כל הכבוד!',V.ok,V.n,'magain','עוד סיבוב');
+function adapt(){if(!S.auto)return '';const r=V.ok/V.n;
+ if(r>=.9){S.streak++;if(S.streak>=2&&S.level<3){S.level++;S.streak=0;save();return 'up'}}
+ else{S.streak=0;if(r<=.5&&S.level>1){S.level--;save()}}save();return ''}
+function mnext(){if(V.i>=V.n){const a=adapt();finished('כל הכבוד!',V.ok,V.n,'magain','עוד סיבוב');
+  if(a==='up'){const p=document.createElement('p');p.className='msg ok';p.textContent='🎉 עלית רמה! מעכשיו התרגילים יהיו קצת יותר מאתגרים';app.querySelector('h1').after(p)}return}
  V.q=genQ(V.op,S.level);V.tries=0;V.lock=false;SAY=V.q.say;
  app.innerHTML=top('')+dots(V.i,V.n)+`<div class="big">${V.q.txt}</div><div class="grid2">${V.q.opts.map(o=>`<button class="opt" data-a="mans" ${o===V.q.ans?'data-correct="1"':''}>${o}</button>`).join('')}</div>`+msg}
 
@@ -282,7 +285,8 @@ function settings(){SAY='';
  <label for="s-email">כתובת לשליחת התוצאות במייל (Google Apps Script)</label><input id="s-email" type="url" dir="ltr" value="${esc(S.email)}" placeholder="https://script.google.com/macros/s/…/exec">
  <label for="s-phone">מספר וואטסאפ לקבלת תוצאות</label><input id="s-phone" type="tel" dir="ltr" inputmode="tel" value="${esc(S.phone)}" placeholder="050-1234567">
  <label for="s-n">כמה תרגילים צריך לפתור כדי לפתוח מבדק</label><select id="s-n">${[20,30,40,60,80,100].map(v=>`<option ${v===S.unlockN?'selected':''}>${v}</option>`).join('')}</select>
- <label for="s-lv">רמת החשבון</label><select id="s-lv">${LV.map((l,i)=>`<option value="${i+1}" ${S.level===i+1?'selected':''}>${l}</option>`).join('')}</select>
+ <label for="s-lv">רמת החשבון הנוכחית</label><select id="s-lv">${LV.map((l,i)=>`<option value="${i+1}" ${S.level===i+1?'selected':''}>${l}</option>`).join('')}</select>
+ <label for="s-auto">התאמת רמה אוטומטית</label><select id="s-auto"><option value="1" ${S.auto?'selected':''}>כן – הרמה עולה אחרי שני סיבובים של 9 מתוך 10 ומעלה, ויורדת אחרי סיבוב של 5 מתוך 10 ומטה</option><option value="0" ${S.auto?'':'selected'}>לא – הרמה קבועה</option></select>
  <label for="s-size">גודל האותיות</label><select id="s-size">${['רגיל','גדול','גדול מאוד'].map((l,i)=>`<option value="${i+1}" ${S.size===i+1?'selected':''}>${l}</option>`).join('')}</select></div>
  <button class="main" data-a="ssave">שמירה</button><p class="msg" id="smsg"></p>
  <button class="main alt" data-a="stest">לשלוח מייל ניסיון</button>
@@ -292,7 +296,7 @@ function settings(){SAY='';
  <p class="sub">תרגילים מאז המבדק האחרון: ${S.since} · סך הכול: ${S.total}</p>
  <button class="main alt" data-a="unlock">לפתוח מבדק עכשיו (לבדיקה)</button>
  <div class="c" style="margin-top:16px"><button class="link" data-a="reset">איפוס כל הנתונים</button></div>`}
-function ssave(){S.name=$('#s-name').value.trim();S.email=$('#s-email').value.trim();S.phone=$('#s-phone').value.trim();S.unlockN=+$('#s-n').value;S.level=+$('#s-lv').value;S.size=+$('#s-size').value;applySize();save();const m=$('#smsg');m.className='msg ok';m.textContent='נשמר ✓'}
+function ssave(){S.name=$('#s-name').value.trim();S.email=$('#s-email').value.trim();S.phone=$('#s-phone').value.trim();S.unlockN=+$('#s-n').value;S.level=+$('#s-lv').value;S.auto=+$('#s-auto').value;S.streak=0;S.size=+$('#s-size').value;applySize();save();const m=$('#smsg');m.className='msg ok';m.textContent='נשמר ✓'}
 
 /* ---------- events ---------- */
 const go=f=>{f();scrollTo(0,0)};
@@ -301,8 +305,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!
  case 'home':try{speechSynthesis.cancel()}catch(x){}go(home);break;
  case 'say':speak(SAY);break;
  case 'math':go(math);break;
- case 'lv':S.level=+v;save();math();break;
- case 'mstart':go(()=>mstart(v));break;
+  case 'mstart':go(()=>mstart(v));break;
  case 'mans':answer(b,()=>{V.i++;mnext()},'m');break;
  case 'magain':go(()=>mstart(V.op));break;
  case 'read':go(read);break;
@@ -328,13 +331,13 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!
  case 'stest':{ssave();const m=$('#smsg');if(!okHook(S.email)){m.className='msg no';m.textContent='צריך להזין כתובת סקריפט תקינה';break}
   m.className='msg';m.textContent='שולח…';const ok=await post({pairs:[['בדיקה','זהו מייל ניסיון מאפליקציית האימון היומי']]});
   m.className='msg'+(ok?' ok':' no');m.textContent=ok?'נשלח ✓ כדאי לבדוק את תיבת הדואר':'לא נשלח. בדקי שהכתובת הועתקה במלואה ושהסקריפט פורסם עם גישה ל־Anyone.';break}
- case 'slink':{ssave();const u=location.origin+location.pathname+'#s='+btoa(unescape(encodeURIComponent(JSON.stringify({name:S.name,email:S.email,phone:S.phone,level:S.level,unlockN:S.unlockN,size:S.size}))));
+ case 'slink':{ssave();const u=location.origin+location.pathname+'#s='+btoa(unescape(encodeURIComponent(JSON.stringify({name:S.name,email:S.email,phone:S.phone,level:S.level,auto:S.auto,unlockN:S.unlockN,size:S.size}))));
   $('#lbox').textContent=u;const m=$('#smsg');try{await navigator.clipboard.writeText(u);m.className='msg ok';m.textContent='הקישור הועתק ✓ אפשר להדביק ולשלוח'}catch(x){m.className='msg';m.textContent='העתיקי את הקישור שמופיע למטה'}break}
  case 'unlock':S.since=Math.max(S.since,S.unlockN);save();go(home);break;
  case 'reset':app.innerHTML=top('איפוס')+`<p style="font-size:1.15rem">למחוק את כל ההתקדמות וההיסטוריה? (ההגדרות נשמרות)</p><button class="main" style="background:var(--no)" data-a="resetyes">כן, למחוק</button><button class="main alt" data-a="settings">ביטול</button>`;break;
  case 'resetyes':Object.assign(S,{total:0,since:0,pr:Object.assign({},D.pr),hist:[],rdone:[]});save();go(home);break;
  }});
-try{const h=location.hash;if(h.startsWith('#s=')){const o=JSON.parse(decodeURIComponent(escape(atob(h.slice(3)))));['name','email','phone'].forEach(k=>{if(typeof o[k]==='string')S[k]=o[k]});['level','unlockN','size'].forEach(k=>{if(+o[k])S[k]=+o[k]});save();history.replaceState(null,'',location.pathname)}}catch(e){}
+try{const h=location.hash;if(h.startsWith('#s=')){const o=JSON.parse(decodeURIComponent(escape(atob(h.slice(3)))));['name','email','phone'].forEach(k=>{if(typeof o[k]==='string')S[k]=o[k]});['level','unlockN','size'].forEach(k=>{if(+o[k])S[k]=+o[k]});if(o.auto!==undefined)S.auto=+o.auto;save();history.replaceState(null,'',location.pathname)}}catch(e){}
 applySize();home();flushOut();
 }
 </script>
