@@ -163,12 +163,12 @@ function home(){SAY='';V={};
  <button class="card m" data-a="math"><span class="ic">🔢</span><div><b>חשבון</b><span>חיבור, חיסור, כפל וחילוק</span></div></button>
  <button class="card r" data-a="read"><span class="ic">📖</span><div><b>עברית</b><span>קטע קצר ושאלות עליו</span></div></button>
  <button class="card g" data-a="games"><span class="ic">🧩</span><div><b>משחקים לראש</b><span>זיכרון ומציאת מילים</span></div></button>
- ${left?`<button class="card locked" data-a="lockinfo"><span class="ic">🔒</span><div style="flex:1"><b>אתגר</b><span>עוד ${left} תרגילים והאתגר ייפתח</span><div class="bar"><i style="width:${pct}%"></i></div></div></button>`
- :`<button class="card t" data-a="test"><span class="ic">⭐</span><div><b>אתגר</b><span>האתגר פתוח! אפשר להתחיל</span></div></button>`}
+ ${left?`<button class="card locked" data-a="lockinfo"><span class="ic">🔒</span><div style="flex:1"><b>תרגול מסכם</b><span>עוד ${left} תרגילים והתרגול המסכם ייפתח</span><div class="bar"><i style="width:${pct}%"></i></div></div></button>`
+ :`<button class="card t" data-a="test"><span class="ic">⭐</span><div><b>תרגול מסכם</b><span>התרגול המסכם פתוח! אפשר להתחיל</span></div></button>`}
  </div><p class="sub c" style="margin-top:18px">עד היום פתרת ${S.total} תרגילים 💪</p>
  <p class="sub c" style="font-size:.8rem;margin-top:22px">כלי תרגול משלים לשימוש לצד טיפול מקצועי. אינו מאבחן, אינו מחליף טיפול ואינו קובע תוכנית טיפול.</p><div class="c"><button class="link" data-a="settings">הגדרות</button></div>`}
 function lockinfo(){SAY='';const left=Math.max(0,S.unlockN-S.since);
- app.innerHTML=top('אתגר')+`<div class="emo">🔒</div><p class="c" style="font-size:1.2rem">האתגר ייפתח אחרי עוד ${left} תרגילים.<br>כל תרגיל בחשבון, בעברית או במשחקים מקרב אותך!</p><button class="main" data-a="home">חזרה</button>`}
+ app.innerHTML=top('תרגול מסכם')+`<div class="emo">🔒</div><p class="c" style="font-size:1.2rem">התרגול המסכם ייפתח אחרי עוד ${left} תרגילים.<br>כל תרגיל בחשבון, בעברית או במשחקים מקרב אותך!</p><button class="main" data-a="home">חזרה</button>`}
 
 /* ---------- math ---------- */
 function genQ(op,lv){
@@ -228,7 +228,7 @@ function nq(){if(V.i>=V.n)return finished('כל הכבוד!',V.ok,V.n,'nstart','
 
 /* ---------- assessment ---------- */
 function test(){SAY='';
- app.innerHTML=top('אתגר')+`<div class="emo">⭐</div><p style="font-size:1.15rem">האתגר כולל שלושה חלקים קצרים: חשבון, קריאה, ושמות של תמונות.</p><p style="font-size:1.15rem">אין הגבלת זמן, ואפשר לנוח בין החלקים. באתגר לא מראים מה נכון, פשוט עונים וממשיכים.</p><button class="main" data-a="tbegin">מתחילים</button>`}
+ app.innerHTML=top('תרגול מסכם')+`<div class="emo">⭐</div><p style="font-size:1.15rem">התרגול המסכם כולל שלושה חלקים קצרים: חשבון, קריאה, ושמות של תמונות.</p><p style="font-size:1.15rem">אין הגבלת זמן, ואפשר לנוח בין החלקים. בתרגול המסכם לא מראים מה נכון, פשוט עונים וממשיכים.</p><button class="main" data-a="tbegin">מתחילים</button>`}
 function tbegin(){const a=S.hist.length%TESTS.length,b=(a+1)%TESTS.length;
  const it=[{k:'brk',t:'חלק 1: חשבון',d:'10 תרגילים'}];
  for(let i=0;i<10;i++)it.push({k:'m',q:genQ('mix',S.level)});
@@ -261,18 +261,18 @@ function tfinish(){
  const rec={date:new Date().toISOString(),level:S.level,m:[m.ok,m.n,m.avg],r:[r.ok,r.n,r.avg],n:[n.ok,n.n,n.avg,n.hints],mins:Math.max(1,Math.round((Date.now()-V.start)/60000)),sent:false};
  const pr=S.pr,wr=[...m.wrong,...r.wrong,...n.wrong];
  rec.pairs=[
-  ['אתגר',`מספר ${num}, ${fmtD(rec.date)}, נמשך כ־${rec.mins} דקות`],
+  ['תרגול מסכם',`מספר ${num}, ${fmtD(rec.date)}, נמשך כ־${rec.mins} דקות`],
   ['חשבון',`${of(rec.m)} נכונות (רמה ${LV[rec.level-1]}). זמן ממוצע לשאלה: ${m.avg} שניות`],
   ['קריאה והבנה',`${of(rec.r)} נכונות. זמן ממוצע לשאלה: ${r.avg} שניות`],
   ['שיום תמונות',`${of(rec.n)} נכונות. זמן ממוצע: ${n.avg} שניות. רמזים: ${n.hints}`]];
- if(p)rec.pairs.push(['לעומת האתגר הקודם',`חשבון: ${of(p.m)} ← ${of(rec.m)}; קריאה: ${of(p.r)} ← ${of(rec.r)}; שיום: ${of(p.n)} ← ${of(rec.n)}`]);
+ if(p)rec.pairs.push(['לעומת התרגול המסכם הקודם',`חשבון: ${of(p.m)} ← ${of(rec.m)}; קריאה: ${of(p.r)} ← ${of(rec.r)}; שיום: ${of(p.n)} ← ${of(rec.n)}`]);
  rec.pairs.push(['טעויות',wr.length?wr.map(w=>w.k==='m'?`${w.label} – ענה ${w.given} (נכון: ${w.right})`:w.k==='r'?`"${w.label}" – ענה "${w.given}" (נכון: "${w.right}")`:`${w.label} – בחר "${w.given}" (נכון: "${w.right}")`).join('; '):'אין']);
- rec.pairs.push(['תרגול מאז האתגר הקודם',`${S.since} תרגילים. חשבון: ${pr.mq} (${pct(pr.mo,pr.mq)} נכון בניסיון ראשון); קריאה: ${pr.rq} (${pct(pr.ro,pr.rq)}); שיום: ${pr.nq} (${pct(pr.no,pr.nq)}); משחקי זיכרון: ${pr.games}; ימי לימוד יומי: ${pr.learn||0}`]);
+ rec.pairs.push(['תרגול מאז התרגול המסכם הקודם',`${S.since} תרגילים. חשבון: ${pr.mq} (${pct(pr.mo,pr.mq)} נכון בניסיון ראשון); קריאה: ${pr.rq} (${pct(pr.ro,pr.rq)}); שיום: ${pr.nq} (${pct(pr.no,pr.nq)}); משחקי זיכרון: ${pr.games}; ימי לימוד יומי: ${pr.learn||0}`]);
  rec.pairs.push(['הערה','סיכום מספרי של תרגול בלבד. אינו אבחון ואינו הערכה רפואית.']);
  rec.text=rec.pairs.map(([k,v])=>`${k}: ${v}`).join('\n');
  S.hist.push(rec);S.total+=V.res.length;S.since=0;S.pr=Object.assign({},D.pr);save();
  const wa=S.phone?`<a class="main wa" href="${waLink(rec)}" target="_blank" rel="noopener">📲 לשלוח את הסיכום בוואטסאפ</a>`:'';
- app.innerHTML=`<div class="emo">💐</div><h1 class="c">סיימת את האתגר!</h1><p class="c" style="font-size:1.2rem">כל הכבוד על ההשקעה${S.name?', '+esc(S.name):''}!</p>
+ app.innerHTML=`<div class="emo">💐</div><h1 class="c">סיימת את התרגול המסכם!</h1><p class="c" style="font-size:1.2rem">כל הכבוד על ההשקעה${S.name?', '+esc(S.name):''}!</p>
  <div class="score"><div><span>חשבון</span><b>${of(rec.m)}</b></div><div><span>קריאה</span><b>${of(rec.r)}</b></div><div><span>שמות של תמונות</span><b>${of(rec.n)}</b></div></div>
  ${wa}<p class="msg" id="send">${okHook(S.email)?'שולח את הסיכום במייל…':''}</p><button class="main alt" data-a="home">חזרה למסך הראשי</button>`;
  scrollTo(0,0);
@@ -314,7 +314,7 @@ function settings(){SAY='';
  <label for="s-name">שם לברכה במסך הראשי</label><input id="s-name" value="${esc(S.name)}">
  <label for="s-email">כתובת לשליחת הסיכומים במייל (Google Apps Script)</label><input id="s-email" type="url" dir="ltr" value="${esc(S.email)}" placeholder="https://script.google.com/macros/s/…/exec">
  <label for="s-phone">מספר וואטסאפ לקבלת הסיכומים</label><input id="s-phone" type="tel" dir="ltr" inputmode="tel" value="${esc(S.phone)}" placeholder="050-1234567">
- <label for="s-n">כמה תרגילים צריך לפתור כדי לפתוח אתגר</label><select id="s-n">${[20,30,40,60,80,100].map(v=>`<option ${v===S.unlockN?'selected':''}>${v}</option>`).join('')}</select>
+ <label for="s-n">כמה תרגילים צריך לפתור כדי לפתוח תרגול מסכם</label><select id="s-n">${[20,30,40,60,80,100].map(v=>`<option ${v===S.unlockN?'selected':''}>${v}</option>`).join('')}</select>
  <label for="s-lv">רמת החשבון הנוכחית</label><select id="s-lv">${LV.map((l,i)=>`<option value="${i+1}" ${S.level===i+1?'selected':''}>${l}</option>`).join('')}</select>
  <label for="s-auto">התאמת רמה אוטומטית</label><select id="s-auto"><option value="1" ${S.auto?'selected':''}>כן – הרמה עולה אחרי שני סיבובים של 9 מתוך 10 ומעלה, ויורדת אחרי סיבוב של 5 מתוך 10 ומטה</option><option value="0" ${S.auto?'':'selected'}>לא – הרמה קבועה</option></select>
  <label for="s-deep">קול ההקראה</label><select id="s-deep"><option value="1" ${S.deep?'selected':''}>עמוק יותר</option><option value="0" ${S.deep?'':'selected'}>רגיל</option></select>
@@ -324,9 +324,9 @@ function settings(){SAY='';
  <button class="main alt" data-a="slink">ליצור קישור הגדרה לטלפון אחר</button><p class="sub" id="lbox" style="overflow-wrap:anywhere;direction:ltr;text-align:left"></p>
  <div class="note">הסיכומים נשלחים דרך סקריפט בחשבון Google שלך, מה־Gmail שלך אלייך, ונרשמים גם בגיליון Google. סיכום שלא נשלח יישלח בפעם הבאה שהאפליקציה נפתחת.</div>
  <h2>אודות</h2><p class="sub" style="font-size:.9rem">כלי תרגול משלים לשימוש לצד טיפול מקצועי. אינו מאבחן, אינו מחליף טיפול ואינו קובע תוכנית טיפול. הסיכומים מציגים מספרים בלבד (כמה תשובות נכונות וכמה זמן), ואינם אבחון, הערכה רפואית או מדד להתקדמות קלינית. כל ההסברים בלימוד היומי נכתבים על ידי Claude ואינם פסיקה.</p>
- <h2>היסטוריית אתגרים</h2>${S.hist.length?S.hist.slice().reverse().map(r=>`<details><summary>${fmtD(r.date)} · ${r.sent?'נשלח במייל ✓':'לא נשלח במייל'}</summary><pre>${esc(r.text)}</pre></details>`).join(''):'<p class="sub">עדיין אין אתגרים.</p>'}
- <p class="sub">תרגילים מאז האתגר האחרון: ${S.since} · סך הכול: ${S.total}</p>
- <button class="main alt" data-a="unlock">לפתוח אתגר עכשיו (לבדיקה)</button>
+ <h2>היסטוריית תרגולים מסכמים</h2>${S.hist.length?S.hist.slice().reverse().map(r=>`<details><summary>${fmtD(r.date)} · ${r.sent?'נשלח במייל ✓':'לא נשלח במייל'}</summary><pre>${esc(r.text)}</pre></details>`).join(''):'<p class="sub">עדיין אין תרגולים מסכמים.</p>'}
+ <p class="sub">תרגילים מאז התרגול המסכם האחרון: ${S.since} · סך הכול: ${S.total}</p>
+ <button class="main alt" data-a="unlock">לפתוח תרגול מסכם עכשיו (לבדיקה)</button>
  <div class="c" style="margin-top:16px"><button class="link" data-a="reset">איפוס כל הנתונים</button></div>`}
 function ssave(){S.name=$('#s-name').value.trim();S.email=$('#s-email').value.trim();S.phone=$('#s-phone').value.trim();S.unlockN=+$('#s-n').value;S.level=+$('#s-lv').value;S.auto=+$('#s-auto').value;S.deep=+$('#s-deep').value;S.streak=0;S.size=+$('#s-size').value;applySize();save();const m=$('#smsg');m.className='msg ok';m.textContent='נשמר ✓'}
 
@@ -361,7 +361,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!
  case 'tbegin':go(tbegin);break;
  case 'tgo':V.i++;go(tnext);break;
  case 'tans':tans(b);break;
- case 'tquit':SAY='';app.innerHTML=`<div class="emo">🤔</div><h1 class="c">לצאת מהאתגר?</h1><p class="c">האתגר לא יישמר, ואפשר להתחיל אותו שוב אחר כך.</p><button class="main" data-a="tresume">להמשיך באתגר</button><button class="main alt" data-a="home">לצאת</button>`;break;
+ case 'tquit':SAY='';app.innerHTML=`<div class="emo">🤔</div><h1 class="c">לצאת מהתרגול המסכם?</h1><p class="c">התרגול המסכם לא יישמר, ואפשר להתחיל אותו שוב אחר כך.</p><button class="main" data-a="tresume">להמשיך בתרגול</button><button class="main alt" data-a="home">לצאת</button>`;break;
  case 'tresume':tnext();break;
  case 'settings':go(settings);break;
  case 'ssave':ssave();break;
