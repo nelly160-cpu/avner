@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="אימון יומי">
+<meta name="theme-color" content="#0e6b74">
+<title>אימון יומי לאבא</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, warm, encouraging - a patient teacher, never an examiner
+   IDEA: a large-print workbook page - one task at a time, wide margins
+   PICTURE: the current exercise itself, very large, at the top
+   COLOUR and TYPE: white paper, deep teal ink, one colour per activity; Rubik, big
+   LAYOUT: one column, huge tap targets, back button always at the top */
+:root{color-scheme:light;--bg:#fff;--ink:#16232b;--soft:#55646d;--line:#d6dfe3;--pale:#f1f5f6;--math:#0e6b74;--read:#3346b8;--game:#c95f14;--test:#7a3a8c;--ok:#1f8a4c;--no:#c0392b;--wa:#1c9c55}
+html{font-size:20px}html.s2{font-size:23px}html.s3{font-size:26px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 Rubik,Arial,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#app{max-width:640px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:1.8rem;line-height:1.15;margin:.3em 0 .2em;text-wrap:balance}
+h2{font-size:1.4rem;line-height:1.2;margin:.5em 0 .3em}
+p{margin:.4em 0}.sub{color:var(--soft)}.c{text-align:center}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #f5b800;outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.back{background:var(--pale);border-radius:14px;padding:.4em .9em;min-height:52px;font-weight:500}
+.cards{display:grid;gap:14px;margin-top:18px}
+.card{display:flex;align-items:center;gap:16px;width:100%;text-align:start;padding:18px 20px;border-radius:22px;color:#fff;min-height:112px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.card .ic{font-size:2.6rem;line-height:1}.card b{display:block;font-size:1.5rem;line-height:1.15}.card span{font-size:.95rem;opacity:.95}
+.m{background:var(--math)}.r{background:var(--read)}.g{background:var(--game)}.t{background:var(--test)}
+.card.locked{background:#e9eef0;color:var(--ink);box-shadow:none}
+.bar{height:14px;background:#cfd9dc;border-radius:8px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--test)}
+.link{background:none;color:var(--soft);text-decoration:underline;font-size:.9rem;min-height:44px;padding:0 12px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.list{display:grid;gap:12px;margin-top:12px}
+.opt{background:var(--pale);border:3px solid var(--line);border-radius:18px;min-height:80px;font-size:1.6rem;font-weight:700;padding:10px}
+.opt.tx{font-size:1.15rem;font-weight:500;text-align:start;padding:14px 18px;min-height:64px}
+.opt.cn{text-align:center;font-size:1.35rem}
+.opt.yes{background:#e2f5e9;border-color:var(--ok);color:#0f5a2f;animation:pop .35s}
+.opt.no{background:#fbefed;border-color:#ecc3bd;color:#9b9b9b;text-decoration:line-through}
+.opt.pick{background:#e3f1f3;border-color:var(--math)}
+@keyframes pop{50%{transform:scale(1.05)}}
+.big{font-size:2.7rem;font-weight:700;text-align:center;margin:20px 0;direction:ltr}
+.emo{font-size:6rem;text-align:center;line-height:1.2;margin:8px 0}
+.msg{min-height:1.8em;text-align:center;font-size:1.25rem;font-weight:700;margin:10px 0}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:4px 0}
+.dots i{width:14px;height:14px;border-radius:50%;background:#d3dcdf}.dots i.d{background:var(--math)}
+.text{font-size:1.3rem;line-height:1.9;background:#fafcfd;border:2px solid var(--line);border-radius:18px;padding:14px 18px;margin:8px 0}
+.q{font-size:1.2rem;font-weight:700;margin:14px 0 4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.row.cn{justify-content:center}
+.pill{background:var(--pale);border:2px solid var(--line);border-radius:999px;padding:.35em 1em;min-height:52px;font-weight:500}
+.pill.on{background:var(--math);border-color:var(--math);color:#fff}
+.main{display:flex;align-items:center;justify-content:center;width:100%;background:var(--math);color:#fff;border-radius:18px;min-height:66px;font-size:1.3rem;font-weight:700;margin-top:14px;text-decoration:none;text-align:center;padding:8px 14px}
+.main.alt{background:var(--pale);color:var(--ink)}.main.wa{background:var(--wa)}
+.mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.mc{aspect-ratio:3/4;border-radius:16px;background:var(--game);color:#fff;font-size:2.3rem;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.mc small{font-size:.8rem;margin-top:4px}
+.mc.open{background:#fff4ea;color:var(--ink);border:3px solid var(--game);box-shadow:none}
+.mc.done{background:#e2f5e9;color:var(--ink);border:3px solid var(--ok);box-shadow:none}
+.set label{display:block;font-weight:500;margin:16px 0 6px}
+.set input,.set select{width:100%;font:inherit;font-size:max(16px,1rem);padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.note{background:#fff7dc;border-radius:14px;padding:12px 14px;font-size:.88rem;margin:14px 0}
+details{border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;min-height:32px}
+pre{white-space:pre-wrap;font:inherit;font-size:.85rem;margin:8px 0}
+.score{display:grid;gap:10px;margin:16px 0}
+.score div{display:flex;justify-content:space-between;gap:10px;background:var(--pale);border-radius:14px;padding:14px 18px;font-size:1.15rem}
+@media (prefers-reduced-motion:reduce){.opt.yes{animation:none}}
+</style>
+</head>
+<body>
+<main id="app"><h1>טוען…</h1></main>
+<script>
+{
+/* ---------- content ---------- */
+const TEXTS=[
+{t:'בשוק',b:'ביום שישי בבוקר יוסי הלך לשוק. הוא קנה עגבניות, מלפפונים ובצל. בסוף הוא קנה גם זר פרחים לשבת. הוא חזר הביתה באוטובוס.',q:[['מתי יוסי הלך לשוק?','ביום שישי בבוקר','ביום ראשון בערב','בשבת בצהריים'],['מה הוא קנה לשבת?','זר פרחים','עוגה','בקבוק יין'],['איך הוא חזר הביתה?','באוטובוס','ברגל','במונית']]},
+{t:'הציור של רותם',b:'רותם בת שש. היא אוהבת לצייר. היום היא ציירה לסבא שלה שמש גדולה ובית עם גינה. סבא שם את הציור על המקרר.',q:[['בת כמה רותם?','שש','שמונה','ארבע'],['מה רותם ציירה?','שמש ובית עם גינה','ים וסירה','כלב וחתול'],['איפה סבא שם את הציור?','על המקרר','בארון','על הדלת']]},
+{t:'מזג האוויר',b:'היום יורד גשם חזק בצפון. בדרום יהיה מעונן וקריר. מחר השמש תחזור והטמפרטורות יעלו. כדאי לצאת היום עם מעיל.',q:[['איפה יורד גשם חזק?','בצפון','בדרום','במרכז'],['מה יקרה מחר?','השמש תחזור','ירד שלג','יהיה עוד גשם'],['מה כדאי לעשות היום?','לצאת עם מעיל','ללכת לים','להשקות את הגינה']]},
+{t:'בבית הכנסת',b:'משה קם מוקדם בבוקר. הוא הלך לבית הכנסת לתפילת שחרית. אחרי התפילה הוא שתה קפה עם החברים. הם דיברו על משחק הכדורגל.',q:[['לאיזו תפילה משה הלך?','שחרית','מנחה','ערבית'],['מה הוא שתה אחרי התפילה?','קפה','תה','מיץ'],['על מה החברים דיברו?','על משחק הכדורגל','על מזג האוויר','על החגים']]},
+{t:'תור לרופא',b:'לשרה יש תור לרופא ביום שלישי בשעה עשר. היא צריכה להביא את כרטיס הקופה. הבן שלה יסיע אותה במכונית.',q:[['מתי התור של שרה?','ביום שלישי בעשר','ביום רביעי בשמונה','ביום שני בעשר'],['מה היא צריכה להביא?','כרטיס קופה','תמונה','מטרייה'],['מי יסיע אותה?','הבן שלה','השכנה','נהג מונית']]},
+{t:'עוגת שוקולד',b:'דינה אופה עוגת שוקולד. היא צריכה שלוש ביצים, כוס סוכר וכוס קמח. העוגה נמצאת בתנור ארבעים דקות. כל הבית מריח טוב.',q:[['איזו עוגה דינה אופה?','עוגת שוקולד','עוגת גבינה','עוגת תפוחים'],['כמה ביצים צריך?','שלוש','שתיים','חמש'],['כמה זמן העוגה בתנור?','ארבעים דקות','עשר דקות','שעתיים']]},
+{t:'הגינה של אברהם',b:'בגינה של אברהם יש עץ לימון ועץ זית. כל בוקר הוא משקה את העצים. השנה גדלו הרבה לימונים. הוא נתן לימונים לכל השכנים.',q:[['אילו עצים יש בגינה?','לימון וזית','תפוז ותאנה','תפוח ורימון'],['מתי אברהם משקה את העצים?','כל בוקר','כל ערב','פעם בשבוע'],['מה הוא עשה עם הלימונים?','נתן לשכנים','מכר בשוק','הכין ריבה']]},
+{t:'טיול באילת',b:'המשפחה נסעה לטיול באילת. הם שחו בים וראו דגים צבעוניים. בערב הם אכלו במסעדה ליד המים. הילדים היו עייפים ושמחים.',q:[['לאן המשפחה נסעה?','לאילת','לטבריה','לירושלים'],['מה הם ראו בים?','דגים צבעוניים','אונייה גדולה','דולפינים'],['איך הרגישו הילדים?','עייפים ושמחים','עצובים','רעבים']]},
+{t:'שיחת טלפון',b:'דני התקשר לאבא שלו. הוא סיפר שהוא קיבל עבודה חדשה. העבודה מתחילה בחודש הבא. אבא שלו מאוד שמח בשבילו.',q:[['למי דני התקשר?','לאבא שלו','לחבר','לרופא'],['מה דני סיפר?','שקיבל עבודה חדשה','שקנה מכונית','שעבר דירה'],['מתי העבודה מתחילה?','בחודש הבא','מחר','בעוד שנה']]},
+{t:'משחק כדורגל',b:'אתמול בערב היה משחק כדורגל. הקבוצה של אבי ניצחה שתיים אפס. אבי ראה את המשחק בטלוויזיה עם הנכד שלו. הם צעקו "גול" ביחד.',q:[['מה הייתה התוצאה?','שתיים אפס','אחת אחת','שלוש אחת'],['עם מי אבי ראה את המשחק?','עם הנכד','עם אשתו','לבד'],['איפה הוא ראה את המשחק?','בטלוויזיה','באצטדיון','ברדיו']]},
+{t:'ארוחת שבת',b:'ביום שישי כל המשפחה באה לארוחת ערב. אמא בישלה קוסקוס ודגים. סבא עשה קידוש. אחרי האוכל כולם שרו שירים.',q:[['מה אמא בישלה?','קוסקוס ודגים','פסטה','שניצל'],['מי עשה קידוש?','סבא','הנכד','אמא'],['מה עשו אחרי האוכל?','שרו שירים','הלכו לישון','ראו טלוויזיה']]},
+{t:'בדואר',b:'רחל הלכה לסניף הדואר. היא שלחה חבילה לבת שלה בחיפה. בתור עמדו הרבה אנשים. היא חיכתה חצי שעה.',q:[['לאן רחל הלכה?','לדואר','לבנק','לסופר'],['לאיזו עיר היא שלחה חבילה?','לחיפה','לאילת','לתל אביב'],['כמה זמן היא חיכתה?','חצי שעה','שעה','חמש דקות']]},
+{t:'הכלב של השכן',b:'לשכן שלנו יש כלב קטן ולבן. קוראים לו שוקו. כל ערב השכן יוצא איתו לטיול בפארק. שוקו אוהב לרוץ אחרי כדור.',q:[['באיזה צבע הכלב?','לבן','שחור','חום'],['איך קוראים לכלב?','שוקו','מקס','בובי'],['מה שוקו אוהב לעשות?','לרוץ אחרי כדור','לישון','לשחות']]},
+{t:'בדרך לעבודה',b:'יעקב נוהג לעבודה כל בוקר. היום הייתה תנועה כבדה בכביש. הוא הגיע באיחור של רבע שעה. מחר הוא ייצא מוקדם יותר.',q:[['למה יעקב איחר?','הייתה תנועה כבדה','המכונית התקלקלה','הוא קם מאוחר'],['בכמה זמן הוא איחר?','רבע שעה','שעה','חמש דקות'],['מה הוא יעשה מחר?','ייצא מוקדם יותר','ייסע באוטובוס','יישאר בבית']]},
+{t:'חנוכה',b:'בחנוכה מדליקים נרות שמונה ימים. בכל ערב מוסיפים נר אחד. אוכלים לביבות וסופגניות. הילדים משחקים בסביבון.',q:[['כמה ימים נמשך חנוכה?','שמונה','שבעה','עשרה'],['מה אוכלים בחנוכה?','לביבות וסופגניות','מצות','אוזני המן'],['במה הילדים משחקים?','בסביבון','בכדור','בקלפים']]},
+{t:'מבצע בסופר',b:'בסופר היה מבצע על חלב. ליטר חלב עלה חמישה שקלים. אסתר קנתה שלושה ליטרים. היא שילמה חמישה עשר שקלים.',q:[['על מה היה מבצע?','על חלב','על לחם','על ביצים'],['כמה ליטרים אסתר קנתה?','שלושה','אחד','חמישה'],['כמה היא שילמה?','חמישה עשר שקלים','חמישה שקלים','עשרים שקלים']]}
+];
+const TESTS=[
+{b:'שמעון יצא לטייל עם אשתו בשעה חמש. הם הלכו לאורך הנחל. בדרך הם פגשו חבר ישן. הם ישבו יחד על ספסל ודיברו.',q:[['עם מי שמעון יצא לטייל?','עם אשתו','עם הבן','עם החבר'],['איפה הם הלכו?','לאורך הנחל','בקניון','בשוק'],['את מי הם פגשו?','חבר ישן','רופא','שכן חדש']]},
+{b:'בשבוע הבא יש חתונה של הנכד יונתן. החתונה תהיה באולם בבאר שבע. סבתא קנתה שמלה כחולה. סבא יקנה עניבה חדשה.',q:[['של מי החתונה?','של יונתן','של דוד','של רונית'],['באיזו עיר החתונה?','בבאר שבע','בירושלים','באשדוד'],['מה סבתא קנתה?','שמלה כחולה','נעליים','תיק']]},
+{b:'לאה שכחה את המפתחות בבית. היא התקשרה לבן שלה. הוא הגיע אחרי עשרים דקות עם מפתח נוסף. לאה הכינה לו קפה.',q:[['מה לאה שכחה?','את המפתחות','את הטלפון','את הארנק'],['אחרי כמה זמן הבן הגיע?','עשרים דקות','שעה','שתי דקות'],['מה לאה הכינה לבן?','קפה','תה','עוגה']]},
+{b:'בחורף עידו מדליק תנור חימום בסלון. הוא שותה תה חם עם נענע. בערב הוא קורא עיתון ליד החלון. בשעה עשר הוא הולך לישון.',q:[['מה עידו שותה?','תה עם נענע','קפה','מיץ'],['מה הוא קורא בערב?','עיתון','ספר','מכתב'],['מתי הוא הולך לישון?','בעשר','בשמונה','בחצות']]}
+];
+const NAMES=[['🍎','תפוח'],['🍌','בננה'],['🍇','ענבים'],['🍉','אבטיח'],['🍋','לימון'],['🥕','גזר'],['🍅','עגבנייה'],['🥒','מלפפון'],['🍞','לחם'],['🧀','גבינה'],['🥚','ביצה'],['☕','קפה'],['🐶','כלב'],['🐱','חתול'],['🐟','דג'],['🐦','ציפור'],['🐄','פרה'],['🐴','סוס'],['🌳','עץ'],['🌸','פרח'],['☀️','שמש'],['🌙','ירח'],['⭐','כוכב'],['🏠','בית'],['🚗','מכונית'],['🚌','אוטובוס'],['✈️','מטוס'],['🚲','אופניים'],['📱','טלפון'],['📺','טלוויזיה'],['⌚','שעון'],['👓','משקפיים'],['👟','נעל'],['🔑','מפתח'],['✂️','מספריים'],['🪑','כיסא'],['🛏️','מיטה'],['🕯️','נר'],['📖','ספר'],['⚽','כדור'],['🎂','עוגה'],['🥛','חלב'],['🍯','דבש'],['☂️','מטרייה'],['🎁','מתנה'],['🌧️','גשם'],['🔨','פטיש'],['🧦','גרביים']];
+const PRAISE=['נכון! 👏','מצוין!','כל הכבוד!','יפה מאוד!','בדיוק!'];
+const LV=['קלה','בינונית','מתקדמת'];
+const OPS={add:'+',sub:'−',mul:'×',div:'÷'};
+const OPN={add:'חיבור',sub:'חיסור',mul:'כפל',div:'חילוק',mix:'הכול מעורב'};
+const SAYOP={add:'ועוד',sub:'פחות',mul:'כפול',div:'חלקי'};
+
+/* ---------- state ---------- */
+const K='abba-train-v1';
+const D={name:'',email:'',phone:'',unlockN:40,level:1,size:1,total:0,since:0,pr:{mq:0,mo:0,rq:0,ro:0,nq:0,no:0,games:0},hist:[],rdone:[]};
+let S;
+try{S=Object.assign(JSON.parse(JSON.stringify(D)),JSON.parse(localStorage.getItem(K)||'{}'));S.pr=Object.assign({},D.pr,S.pr)}catch(e){S=JSON.parse(JSON.stringify(D))}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const R=n=>Math.floor(Math.random()*n);
+const ri=(a,b)=>a+R(b-a+1);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const applySize=()=>{document.documentElement.className=S.size>1?'s'+S.size:''};
+const count=(k,ok,n=1)=>{S.total+=n;S.since+=n;if(k){S.pr[k+'q']+=n;if(ok)S.pr[k+'o']+=n}save()};
+let V={},SAY='';
+
+/* ---------- speech ---------- */
+let heVoice=null;
+const pickVoice=()=>{try{heVoice=speechSynthesis.getVoices().find(x=>/^(he|iw)/i.test(x.lang))||null}catch(e){}};
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='he-IL';u.rate=.8;if(heVoice)u.voice=heVoice;speechSynthesis.speak(u)}catch(e){}};
+
+/* ---------- helpers ---------- */
+const top=t=>`<div class="top"><button class="back" data-a="home">→ חזרה</button>${SAY?'<button class="back" data-a="say">🔊 הקראה</button>':''}</div>${t?`<h2>${t}</h2>`:''}`;
+const dots=(i,n)=>`<div class="dots">${Array.from({length:n},(_,k)=>`<i class="${k<i?'d':''}"></i>`).join('')}</div>`;
+const msg='<div class="msg" id="msg"></div>';
+function finished(title,ok,n,again,label){SAY='';
+ app.innerHTML=top('')+`<div class="emo">🌟</div><h1 class="c">${title}</h1><p class="c" style="font-size:1.2rem">ענית נכון בניסיון הראשון על ${ok} מתוך ${n}</p><button class="main" data-a="${again}">${label}</button><button class="main alt" data-a="home">חזרה למסך הראשי</button>`}
+function answer(btn,onNext,kind,word){
+ if(V.lock||btn.disabled)return;const m=$('#msg');
+ if(btn.dataset.correct==='1'){V.lock=true;btn.classList.add('yes');m.className='msg ok';m.textContent=PRAISE[R(PRAISE.length)];
+  const first=V.tries===0;if(first)V.ok++;count(kind,first);if(word)speak(word);const g=V;setTimeout(()=>{if(V===g)onNext()},1100)}
+ else{V.tries++;btn.classList.add('no');btn.disabled=true;
+  if(V.tries>=2){V.lock=true;const c=app.querySelector('[data-correct="1"]');if(c)c.classList.add('yes');m.className='msg';m.textContent='התשובה הנכונה מסומנת בירוק';count(kind,false);const g=V;setTimeout(()=>{if(V===g)onNext()},2300)}
+  else{m.className='msg no';m.textContent='כמעט! נסה שוב'}}}
+
+/* ---------- home ---------- */
+function home(){SAY='';V={};
+ const h=new Date().getHours(),g=h<12?'בוקר טוב':h<17?'צהריים טובים':'ערב טוב';
+ const left=Math.max(0,S.unlockN-S.since),pct=Math.min(100,Math.round(S.since/S.unlockN*100));
+ app.innerHTML=`<h1>${g}${S.name?', '+esc(S.name):''}</h1><p class="sub">מה נעשה היום? אפשר לבחור כל דבר, ואין לחץ של זמן.</p>
+ <div class="cards">
+ <button class="card m" data-a="math"><span class="ic">🔢</span><div><b>חשבון</b><span>חיבור, חיסור, כפל וחילוק</span></div></button>
+ <button class="card r" data-a="read"><span class="ic">📖</span><div><b>עברית</b><span>קטע קצר ושאלות עליו</span></div></button>
+ <button class="card g" data-a="games"><span class="ic">🧩</span><div><b>משחקים לראש</b><span>זיכרון ומציאת מילים</span></div></button>
+ ${left?`<button class="card locked" data-a="lockinfo"><span class="ic">🔒</span><div style="flex:1"><b>מבדקים</b><span>עוד ${left} תרגילים והמבדק ייפתח</span><div class="bar"><i style="width:${pct}%"></i></div></div></button>`
+ :`<button class="card t" data-a="test"><span class="ic">⭐</span><div><b>מבדק</b><span>המבדק פתוח! אפשר להתחיל</span></div></button>`}
+ </div><p class="sub c" style="margin-top:18px">עד היום פתרת ${S.total} תרגילים 💪</p>
+ <div class="c" style="margin-top:20px"><button class="link" data-a="settings">הגדרות</button></div>`}
+function lockinfo(){SAY='';const left=Math.max(0,S.unlockN-S.since);
+ app.innerHTML=top('מבדקים')+`<div class="emo">🔒</div><p class="c" style="font-size:1.2rem">המבדק ייפתח אחרי עוד ${left} תרגילים.<br>כל תרגיל בחשבון, בעברית או במשחקים מקרב אותך!</p><button class="main" data-a="home">חזרה</button>`}
+
+/* ---------- math ---------- */
+function genQ(op,lv){
+ if(op==='mix')op=['add','sub','mul','div'][R(4)];
+ let a,b,ans;const big=[10,50,200][lv-1],mA=[5,10,20][lv-1],mB=[5,10,9][lv-1];
+ if(op==='add'){ans=ri(lv===1?2:10,big);a=ri(1,ans-1);b=ans-a}
+ else if(op==='sub'){a=ri(lv===1?3:10,big);b=ri(1,a-1);ans=a-b}
+ else if(op==='mul'){a=ri(2,mA);b=ri(2,mB);ans=a*b}
+ else{b=ri(2,mB);ans=ri(2,mA);a=b*ans}
+ const set=new Set([ans]);
+ for(const c of shuf([ans+1,ans-1,ans+2,ans-2,ans+10,ans-10,op==='mul'?ans+a:ans+3,op==='mul'?ans-a:ans-3]))if(c>=0&&set.size<4)set.add(c);
+ return{op,a,b,ans,opts:shuf([...set]),txt:`${a} ${OPS[op]} ${b} = ?`,say:`${a} ${SAYOP[op]} ${b}`}}
+function math(){SAY='';
+ app.innerHTML=top('חשבון')+`<p>רמת קושי:</p><div class="row">${LV.map((l,i)=>`<button class="pill ${S.level===i+1?'on':''}" data-a="lv" data-v="${i+1}">${l}</button>`).join('')}</div>
+ <p>מה נתרגל?</p><div class="list">${Object.keys(OPN).map(k=>`<button class="opt tx" data-a="mstart" data-v="${k}"><span dir="ltr">${k==='mix'?'＋−×÷':OPS[k]}</span>&nbsp;&nbsp;${OPN[k]}</button>`).join('')}</div>`}
+function mstart(op){V={op,i:0,n:10,ok:0};mnext()}
+function mnext(){if(V.i>=V.n)return finished('כל הכבוד!',V.ok,V.n,'magain','עוד סיבוב');
+ V.q=genQ(V.op,S.level);V.tries=0;V.lock=false;SAY=V.q.say;
+ app.innerHTML=top('')+dots(V.i,V.n)+`<div class="big">${V.q.txt}</div><div class="grid2">${V.q.opts.map(o=>`<button class="opt" data-a="mans" ${o===V.q.ans?'data-correct="1"':''}>${o}</button>`).join('')}</div>`+msg}
+
+/* ---------- reading ---------- */
+function read(){SAY='';
+ app.innerHTML=top('עברית – קריאה')+`<p class="sub">בחר קטע. קטע שכבר קראת מסומן ב־✓. אפשר ללחוץ על 🔊 כדי לשמוע אותו.</p><div class="list">${TEXTS.map((t,i)=>`<button class="opt tx" data-a="rstart" data-v="${i}">${S.rdone.includes(i)?'✓ ':''}${t.t}</button>`).join('')}</div>`}
+function rstart(i){V={ti:i,qi:0,ok:0};rq()}
+function rq(){const t=TEXTS[V.ti];
+ if(V.qi>=t.q.length){if(!S.rdone.includes(V.ti))S.rdone.push(V.ti);save();return finished('קראת את כל הקטע!',V.ok,t.q.length,'rnext','לקטע הבא')}
+ const q=t.q[V.qi];V.tries=0;V.lock=false;SAY=t.b+'. '+q[0];
+ const opts=shuf(q.slice(1).map((o,k)=>[o,k===0]));
+ app.innerHTML=top('')+`<h2>${t.t}</h2><div class="text">${t.b}</div><p class="q">שאלה ${V.qi+1} מתוך ${t.q.length}: ${q[0]}</p><div class="list">${opts.map(([o,c])=>`<button class="opt tx" data-a="rans" ${c?'data-correct="1"':''}>${o}</button>`).join('')}</div>`+msg}
+
+/* ---------- games ---------- */
+function games(){SAY='';
+ app.innerHTML=top('משחקים לראש')+`<div class="cards">
+ <button class="card g" data-a="memstart"><span class="ic">🃏</span><div><b>משחק זיכרון</b><span>למצוא זוגות של קלפים</span></div></button>
+ <button class="card r" data-a="nstart"><span class="ic">🗣️</span><div><b>איך קוראים לזה?</b><span>רואים תמונה ומוצאים את השם</span></div></button></div>
+ <div class="note">💡 במשחק "איך קוראים לזה" כדאי לנסות לומר את המילה בקול לפני שבוחרים. אם קשה, יש כפתור רמז.</div>`}
+function memstart(){const np=S.level===1?4:6,items=shuf(NAMES).slice(0,np);
+ V={cards:shuf([...items,...items]).map(x=>({e:x[0],w:x[1],st:0})),open:[],moves:0,found:0,np,lock:false};mrender()}
+function mrender(){SAY='';
+ app.innerHTML=top('משחק זיכרון')+`<p class="sub">הופכים שני קלפים ומחפשים זוג זהה. מהלכים: ${V.moves}</p><div class="mem">${V.cards.map((c,i)=>`<button class="mc ${c.st===1?'open':c.st===2?'done':''}" data-a="mc" data-v="${i}" aria-label="קלף ${i+1}">${c.st?`${c.e}<small>${c.w}</small>`:'?'}</button>`).join('')}</div>`}
+function mclick(i){if(V.lock)return;const c=V.cards[i];if(c.st)return;c.st=1;V.open.push(i);
+ if(V.open.length===2){V.moves++;const[a,b]=V.open.map(k=>V.cards[k]);V.open=[];
+  if(a.e===b.e){a.st=b.st=2;V.found++;speak(a.w);
+   if(V.found===V.np){S.pr.games++;count(null,false,3);mrender();V.lock=true;const g=V;
+    setTimeout(()=>{if(V!==g)return;app.innerHTML=top('')+`<div class="emo">🏆</div><h1 class="c">מצאת את כל הזוגות!</h1><p class="c" style="font-size:1.2rem">ב־${V.moves} מהלכים</p><button class="main" data-a="memstart">משחק חדש</button><button class="main alt" data-a="home">חזרה למסך הראשי</button>`},1300);return}}
+  else{V.lock=true;mrender();const g=V;setTimeout(()=>{a.st=b.st=0;g.lock=false;if(V===g)mrender()},1500);return}}
+ mrender()}
+const nameOpts=w=>shuf([w,...shuf(NAMES.filter(x=>x[1]!==w)).slice(0,2).map(x=>x[1])]);
+const hintRow='<div class="row cn"><button class="pill" data-a="hint1">רמז: האות הראשונה</button><button class="pill" data-a="hint2">🔊 לשמוע את המילה</button></div><p class="msg" id="hint"></p>';
+function nstart(){V={items:shuf(NAMES).slice(0,10),i:0,ok:0,n:10};nq()}
+function nq(){if(V.i>=V.n)return finished('כל הכבוד!',V.ok,V.n,'nstart','עוד סיבוב');
+ const[e,w]=V.items[V.i];V.w=w;V.tries=0;V.lock=false;V.hint=0;SAY='';
+ app.innerHTML=top('איך קוראים לזה?')+dots(V.i,V.n)+`<div class="emo">${e}</div><p class="c">נסה לומר את השם בקול, ואז לבחור:</p>${hintRow}<div class="list">${nameOpts(w).map(o=>`<button class="opt tx cn" data-a="nans" ${o===w?'data-correct="1"':''}>${o}</button>`).join('')}</div>`+msg}
+
+/* ---------- assessment ---------- */
+function test(){SAY='';
+ app.innerHTML=top('מבדק')+`<div class="emo">⭐</div><p style="font-size:1.15rem">המבדק כולל שלושה חלקים קצרים: חשבון, קריאה, ושמות של תמונות.</p><p style="font-size:1.15rem">אין הגבלת זמן, ואפשר לנוח בין החלקים. במבדק לא מראים מה נכון, פשוט עונים וממשיכים.</p><button class="main" data-a="tbegin">מתחילים</button>`}
+function tbegin(){const a=S.hist.length%TESTS.length,b=(a+1)%TESTS.length;
+ const it=[{k:'brk',t:'חלק 1: חשבון',d:'10 תרגילים'}];
+ for(let i=0;i<10;i++)it.push({k:'m',q:genQ('mix',S.level)});
+ it.push({k:'brk',t:'חלק 2: קריאה',d:'2 קטעים קצרים, ושאלות על כל אחד'});
+ [a,b].forEach(x=>TESTS[x].q.forEach((q,qi)=>it.push({k:'r',ti:x,qi,opts:shuf(q.slice(1))})));
+ it.push({k:'brk',t:'חלק 3: איך קוראים לזה?',d:'6 תמונות'});
+ shuf(NAMES).slice(0,6).forEach(x=>it.push({k:'n',it:x,opts:nameOpts(x[1])}));
+ V={items:it,i:0,res:[],start:Date.now()};tnext()}
+function tnext(){if(V.i>=V.items.length)return tfinish();
+ const it=V.items[V.i];V.lock=false;V.hint=0;V.t0=Date.now();SAY='';let h='';
+ const quit='<button class="back" data-a="tquit">יציאה</button>';
+ if(it.k==='brk'){app.innerHTML=`<div class="top">${quit}</div><div class="emo">${V.i?'☕':'⭐'}</div><h1 class="c">${it.t}</h1><p class="c" style="font-size:1.2rem">${it.d}</p>${V.i?'<p class="sub c">אפשר לנוח רגע לפני שממשיכים</p>':''}<button class="main" data-a="tgo">ממשיכים</button>`;return}
+ if(it.k==='m'){SAY=it.q.say;h=`<div class="big">${it.q.txt}</div><div class="grid2">${it.q.opts.map(o=>`<button class="opt" data-a="tans" data-v="${o}">${o}</button>`).join('')}</div>`}
+ if(it.k==='r'){const t=TESTS[it.ti],q=t.q[it.qi];SAY=t.b+'. '+q[0];h=`<div class="text">${t.b}</div><p class="q">${q[0]}</p><div class="list">${it.opts.map((o,k)=>`<button class="opt tx" data-a="tans" data-v="${k}">${o}</button>`).join('')}</div>`}
+ if(it.k==='n'){V.w=it.it[1];h=`<div class="emo">${it.it[0]}</div><p class="c">נסה לומר את השם בקול, ואז לבחור:</p>${hintRow}<div class="list">${it.opts.map((o,k)=>`<button class="opt tx cn" data-a="tans" data-v="${k}">${o}</button>`).join('')}</div>`}
+ const qs=V.items.filter(x=>x.k!=='brk').length,dn=V.items.slice(0,V.i).filter(x=>x.k!=='brk').length;
+ app.innerHTML=`<div class="top">${quit}${SAY?'<button class="back" data-a="say">🔊 הקראה</button>':''}</div><p class="sub">שאלה ${dn+1} מתוך ${qs}</p>`+h}
+function tans(btn){if(V.lock)return;V.lock=true;const it=V.items[V.i],v=btn.dataset.v;let given,right,label;
+ if(it.k==='m'){given=+v;right=it.q.ans;label=`⁦${it.q.a} ${OPS[it.q.op]} ${it.q.b}⁩`}
+ if(it.k==='r'){const q=TESTS[it.ti].q[it.qi];given=it.opts[+v];right=q[1];label=q[0]}
+ if(it.k==='n'){given=it.opts[+v];right=it.it[1];label=it.it[0]}
+ V.res.push({k:it.k,ok:given===right,ms:Date.now()-V.t0,given,right,label,hint:V.hint});
+ btn.classList.add('pick');const g=V;setTimeout(()=>{if(V!==g)return;V.i++;tnext();scrollTo(0,0)},450)}
+function sec(k){const r=V.res.filter(x=>x.k===k);return{ok:r.filter(x=>x.ok).length,n:r.length,avg:r.length?Math.round(r.reduce((s,x)=>s+x.ms,0)/r.length/1000):0,hints:r.reduce((s,x)=>s+x.hint,0),wrong:r.filter(x=>!x.ok)}}
+const fmtD=iso=>{const d=new Date(iso);return d.toLocaleDateString('he-IL')+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})};
+const pct=(o,q)=>q?Math.round(o/q*100)+'%':'—';
+const of=a=>`${a[0]} מתוך ${a[1]}`;
+function tfinish(){
+ const m=sec('m'),r=sec('r'),n=sec('n'),p=S.hist[S.hist.length-1],num=S.hist.length+1;
+ const rec={date:new Date().toISOString(),level:S.level,m:[m.ok,m.n,m.avg],r:[r.ok,r.n,r.avg],n:[n.ok,n.n,n.avg,n.hints],mins:Math.max(1,Math.round((Date.now()-V.start)/60000)),sent:false};
+ const pr=S.pr,wr=[...m.wrong,...r.wrong,...n.wrong];
+ rec.pairs=[
+  ['מבדק',`מספר ${num}, ${fmtD(rec.date)}, נמשך כ־${rec.mins} דקות`],
+  ['חשבון',`${of(rec.m)} נכונות (רמה ${LV[rec.level-1]}). זמן ממוצע לשאלה: ${m.avg} שניות`],
+  ['קריאה והבנה',`${of(rec.r)} נכונות. זמן ממוצע לשאלה: ${r.avg} שניות`],
+  ['שיום תמונות',`${of(rec.n)} נכונות. זמן ממוצע: ${n.avg} שניות. רמזים: ${n.hints}`]];
+ if(p)rec.pairs.push(['לעומת המבדק הקודם',`חשבון: ${of(p.m)} ← ${of(rec.m)}; קריאה: ${of(p.r)} ← ${of(rec.r)}; שיום: ${of(p.n)} ← ${of(rec.n)}`]);
+ rec.pairs.push(['טעויות',wr.length?wr.map(w=>w.k==='m'?`${w.label} – ענה ${w.given} (נכון: ${w.right})`:w.k==='r'?`"${w.label}" – ענה "${w.given}" (נכון: "${w.right}")`:`${w.label} – בחר "${w.given}" (נכון: "${w.right}")`).join('; '):'אין']);
+ rec.pairs.push(['תרגול מאז המבדק הקודם',`${S.since} תרגילים. חשבון: ${pr.mq} (${pct(pr.mo,pr.mq)} נכון בניסיון ראשון); קריאה: ${pr.rq} (${pct(pr.ro,pr.rq)}); שיום: ${pr.nq} (${pct(pr.no,pr.nq)}); משחקי זיכרון: ${pr.games}`]);
+ rec.text=rec.pairs.map(([k,v])=>`${k}: ${v}`).join('\n');
+ S.hist.push(rec);S.total+=V.res.length;S.since=0;S.pr=Object.assign({},D.pr);save();
+ const wa=S.phone?`<a class="main wa" href="${waLink(rec)}" target="_blank" rel="noopener">📲 לשלוח את התוצאות בוואטסאפ</a>`:'';
+ app.innerHTML=`<div class="emo">💐</div><h1 class="c">סיימת את המבדק!</h1><p class="c" style="font-size:1.2rem">כל הכבוד על ההשקעה${S.name?', '+esc(S.name):''}!</p>
+ <div class="score"><div><span>חשבון</span><b>${of(rec.m)}</b></div><div><span>קריאה</span><b>${of(rec.r)}</b></div><div><span>שמות של תמונות</span><b>${of(rec.n)}</b></div></div>
+ ${wa}<p class="msg" id="send">${S.email?'שולח את התוצאות במייל…':''}</p><button class="main alt" data-a="home">חזרה למסך הראשי</button>`;
+ scrollTo(0,0);
+ if(S.email)post(rec).then(ok=>{rec.sent=ok;save();const e=$('#send');if(e){e.className='msg'+(ok?' ok':'');e.textContent=ok?'התוצאות נשלחו במייל ✓':'התוצאות נשמרו, וישלחו במייל בפעם הבאה'}})}
+
+/* ---------- sending ---------- */
+const waLink=rec=>`https://wa.me/${S.phone.replace(/\D/g,'').replace(/^0/,'972')}?text=${encodeURIComponent('תוצאות המבדק'+(S.name?' של '+S.name:'')+':\n'+rec.text)}`;
+async function post(rec){if(!S.email)return false;
+ const body={_subject:'תוצאות מבדק – '+(S.name?S.name+' – ':'')+fmtD(rec.date||new Date().toISOString()),_template:'table',_captcha:'false'};
+ rec.pairs.forEach(([k,v])=>{body[k]=v});
+ try{const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(S.email),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));return r.ok&&String(j.success)==='true'}catch(e){return false}}
+async function flushOut(){let ch=false;for(const r of S.hist)if(!r.sent&&S.email){r.sent=await post(r);ch=ch||r.sent}if(ch)save()}
+
+/* ---------- settings ---------- */
+function settings(){SAY='';
+ app.innerHTML=top('הגדרות')+`<div class="set">
+ <label for="s-name">שם לברכה במסך הראשי</label><input id="s-name" value="${esc(S.name)}">
+ <label for="s-email">מייל לקבלת תוצאות המבדקים</label><input id="s-email" type="email" dir="ltr" inputmode="email" value="${esc(S.email)}" placeholder="name@example.com">
+ <label for="s-phone">מספר וואטסאפ לקבלת תוצאות</label><input id="s-phone" type="tel" dir="ltr" inputmode="tel" value="${esc(S.phone)}" placeholder="050-1234567">
+ <label for="s-n">כמה תרגילים צריך לפתור כדי לפתוח מבדק</label><select id="s-n">${[20,30,40,60,80,100].map(v=>`<option ${v===S.unlockN?'selected':''}>${v}</option>`).join('')}</select>
+ <label for="s-lv">רמת החשבון</label><select id="s-lv">${LV.map((l,i)=>`<option value="${i+1}" ${S.level===i+1?'selected':''}>${l}</option>`).join('')}</select>
+ <label for="s-size">גודל האותיות</label><select id="s-size">${['רגיל','גדול','גדול מאוד'].map((l,i)=>`<option value="${i+1}" ${S.size===i+1?'selected':''}>${l}</option>`).join('')}</select></div>
+ <button class="main" data-a="ssave">שמירה</button><p class="msg" id="smsg"></p>
+ <button class="main alt" data-a="stest">לשלוח מייל ניסיון</button>
+ <div class="note">בפעם הראשונה ששולחים לכתובת מייל חדשה, מגיע אליה מייל מ־FormSubmit עם כפתור Activate. לוחצים עליו פעם אחת, ומאז התוצאות מגיעות אוטומטית. מבדק שלא נשלח יישלח בפעם הבאה שהאפליקציה נפתחת.</div>
+ <h2>היסטוריית מבדקים</h2>${S.hist.length?S.hist.slice().reverse().map(r=>`<details><summary>${fmtD(r.date)} · ${r.sent?'נשלח במייל ✓':'לא נשלח במייל'}</summary><pre>${esc(r.text)}</pre></details>`).join(''):'<p class="sub">עדיין אין מבדקים.</p>'}
+ <p class="sub">תרגילים מאז המבדק האחרון: ${S.since} · סך הכול: ${S.total}</p>
+ <button class="main alt" data-a="unlock">לפתוח מבדק עכשיו (לבדיקה)</button>
+ <div class="c" style="margin-top:16px"><button class="link" data-a="reset">איפוס כל הנתונים</button></div>`}
+function ssave(){S.name=$('#s-name').value.trim();S.email=$('#s-email').value.trim();S.phone=$('#s-phone').value.trim();S.unlockN=+$('#s-n').value;S.level=+$('#s-lv').value;S.size=+$('#s-size').value;applySize();save();const m=$('#smsg');m.className='msg ok';m.textContent='נשמר ✓'}
+
+/* ---------- events ---------- */
+const go=f=>{f();scrollTo(0,0)};
+app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+ switch(a){
+ case 'home':try{speechSynthesis.cancel()}catch(x){}go(home);break;
+ case 'say':speak(SAY);break;
+ case 'math':go(math);break;
+ case 'lv':S.level=+v;save();math();break;
+ case 'mstart':go(()=>mstart(v));break;
+ case 'mans':answer(b,()=>{V.i++;mnext()},'m');break;
+ case 'magain':go(()=>mstart(V.op));break;
+ case 'read':go(read);break;
+ case 'rstart':go(()=>rstart(+v));break;
+ case 'rans':answer(b,()=>{V.qi++;rq()},'r');break;
+ case 'rnext':go(()=>rstart((V.ti+1)%TEXTS.length));break;
+ case 'games':go(games);break;
+ case 'memstart':go(memstart);break;
+ case 'mc':mclick(+v);break;
+ case 'nstart':go(nstart);break;
+ case 'nans':answer(b,()=>{V.i++;nq()},'n',V.w);break;
+ case 'hint1':V.hint++;$('#hint').textContent=`המילה מתחילה באות ${V.w[0]}`;break;
+ case 'hint2':V.hint++;speak(V.w);break;
+ case 'lockinfo':go(lockinfo);break;
+ case 'test':go(test);break;
+ case 'tbegin':go(tbegin);break;
+ case 'tgo':V.i++;go(tnext);break;
+ case 'tans':tans(b);break;
+ case 'tquit':SAY='';app.innerHTML=`<div class="emo">🤔</div><h1 class="c">לצאת מהמבדק?</h1><p class="c">המבדק לא יישמר, ואפשר להתחיל אותו שוב אחר כך.</p><button class="main" data-a="tresume">להמשיך במבדק</button><button class="main alt" data-a="home">לצאת</button>`;break;
+ case 'tresume':tnext();break;
+ case 'settings':go(settings);break;
+ case 'ssave':ssave();break;
+ case 'stest':{ssave();const m=$('#smsg');if(!S.email){m.className='msg no';m.textContent='צריך קודם להזין כתובת מייל';break}
+  m.className='msg';m.textContent='שולח…';const ok=await post({pairs:[['בדיקה','זהו מייל ניסיון מאפליקציית האימון היומי']]});
+  m.className='msg'+(ok?' ok':' no');m.textContent=ok?'נשלח ✓ כדאי לבדוק את תיבת הדואר':'לא נשלח. אם זו הפעם הראשונה, חפשי במייל הודעת Activate מ־FormSubmit (גם בספאם).';break}
+ case 'unlock':S.since=Math.max(S.since,S.unlockN);save();go(home);break;
+ case 'reset':app.innerHTML=top('איפוס')+`<p style="font-size:1.15rem">למחוק את כל ההתקדמות וההיסטוריה? (ההגדרות נשמרות)</p><button class="main" style="background:var(--no)" data-a="resetyes">כן, למחוק</button><button class="main alt" data-a="settings">ביטול</button>`;break;
+ case 'resetyes':Object.assign(S,{total:0,since:0,pr:Object.assign({},D.pr),hist:[],rdone:[]});save();go(home);break;
+ }});
+applySize();home();flushOut();
+}
+</script>
+</body>
+</html>
