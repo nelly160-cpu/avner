@@ -118,7 +118,7 @@ const SAYOP={add:'ועוד',sub:'פחות',mul:'כפול',div:'חלקי'};
 
 /* ---------- state ---------- */
 const K='abba-train-v1';
-const D={name:'',email:'',phone:'',unlockN:40,level:1,auto:1,streak:0,size:1,total:0,since:0,pr:{mq:0,mo:0,rq:0,ro:0,nq:0,no:0,games:0,learn:0},hist:[],rdone:[]};
+const D={name:'',email:'',phone:'',unlockN:40,level:1,auto:1,deep:1,streak:0,size:1,total:0,since:0,pr:{mq:0,mo:0,rq:0,ro:0,nq:0,no:0,games:0,learn:0},hist:[],rdone:[]};
 let S;
 try{S=Object.assign(JSON.parse(JSON.stringify(D)),JSON.parse(localStorage.getItem(K)||'{}'));S.pr=Object.assign({},D.pr,S.pr)}catch(e){S=JSON.parse(JSON.stringify(D))}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
@@ -136,7 +136,7 @@ let V={},SAY='';
 let heVoice=null;
 const pickVoice=()=>{try{heVoice=speechSynthesis.getVoices().find(x=>/^(he|iw)/i.test(x.lang))||null}catch(e){}};
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='he-IL';u.rate=.8;if(heVoice)u.voice=heVoice;speechSynthesis.speak(u)}catch(e){}};
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='he-IL';u.rate=.8;u.pitch=S.deep?.6:1;if(heVoice)u.voice=heVoice;speechSynthesis.speak(u)}catch(e){}};
 
 /* ---------- helpers ---------- */
 const top=t=>`<div class="top"><button class="back" data-a="home">→ חזרה</button>${SAY?'<button class="back" data-a="say">🔊 הקראה</button>':''}</div>${t?`<h2>${t}</h2>`:''}`;
@@ -298,8 +298,8 @@ async function learn(){SAY='';const g={k:'learn'};V=g;
  if(!L){app.innerHTML=top('הלימוד היומי')+'<p class="c" style="font-size:1.2rem">לא הצלחתי לטעון את הלימוד. כדאי לבדוק שיש אינטרנט ולנסות שוב.</p><button class="main" data-a="learn">לנסות שוב</button>';return}
  let text='';if(L.ref){try{const t=await fetch('https://www.sefaria.org/api/v3/texts/'+encodeURIComponent(L.ref)+'?version=hebrew').then(r=>r.json());text=flat(t.versions[0].text).map(stripH).filter(Boolean).join('\n\n')}catch(e){}}
  if(V!==g)return;g.L=L;g.text=text;g.qi=0;g.ok=0;lrender()}
-function lrender(){const L=V.L,text=V.text,qs=L.q||[];SAY=[text,L.explain?'קלוד מסביר: '+L.explain:''].filter(Boolean).join('. ');
- app.innerHTML=top('')+`<h2>${esc(L.title)}</h2><p class="sub">${esc(L.sub||'')}</p>${text?`<div class="text holy">${esc(text).replace(/\n/g,'<br>')}</div>`:''}${L.explain?`<div class="explain"><b>קלוד מסביר</b>${esc(L.explain)}</div>`:''}
+function lrender(){const L=V.L,text=V.text,qs=L.q||[];SAY=[L.explain||'',text].filter(Boolean).join('. ');
+ app.innerHTML=top('')+`<h2>${esc(L.title)}</h2><p class="sub">${esc(L.sub||'')}</p>${L.explain?`<div class="explain"><b>💬 קלוד מסביר</b>${esc(L.explain)}</div>`:''}${text?`<p class="q">${L.type==='halacha'?'ההלכה':'המשנה'}:</p><div class="text holy">${esc(text).replace(/\n/g,'<br>')}</div>`:''}
  ${qs.length?`<button class="main" data-a="lq">לשאלות (${qs.length})</button>`:`<button class="main" data-a="ldone">סיימתי ✓</button>`}${text?'<p class="sub c" style="font-size:.8rem;margin-top:10px">הטקסט מתוך ספריא</p>':''}`}
 function lq(){const q=V.L.q[V.qi];if(!q)return ldone();V.tries=0;V.lock=false;SAY=q[0];
  const opts=shuf(q.slice(1).map((o,k)=>[o,k===0]));
@@ -316,6 +316,7 @@ function settings(){SAY='';
  <label for="s-n">כמה תרגילים צריך לפתור כדי לפתוח מבדק</label><select id="s-n">${[20,30,40,60,80,100].map(v=>`<option ${v===S.unlockN?'selected':''}>${v}</option>`).join('')}</select>
  <label for="s-lv">רמת החשבון הנוכחית</label><select id="s-lv">${LV.map((l,i)=>`<option value="${i+1}" ${S.level===i+1?'selected':''}>${l}</option>`).join('')}</select>
  <label for="s-auto">התאמת רמה אוטומטית</label><select id="s-auto"><option value="1" ${S.auto?'selected':''}>כן – הרמה עולה אחרי שני סיבובים של 9 מתוך 10 ומעלה, ויורדת אחרי סיבוב של 5 מתוך 10 ומטה</option><option value="0" ${S.auto?'':'selected'}>לא – הרמה קבועה</option></select>
+ <label for="s-deep">קול ההקראה</label><select id="s-deep"><option value="1" ${S.deep?'selected':''}>עמוק יותר</option><option value="0" ${S.deep?'':'selected'}>רגיל</option></select>
  <label for="s-size">גודל האותיות</label><select id="s-size">${['רגיל','גדול','גדול מאוד'].map((l,i)=>`<option value="${i+1}" ${S.size===i+1?'selected':''}>${l}</option>`).join('')}</select></div>
  <button class="main" data-a="ssave">שמירה</button><p class="msg" id="smsg"></p>
  <button class="main alt" data-a="stest">לשלוח מייל ניסיון</button>
@@ -325,7 +326,7 @@ function settings(){SAY='';
  <p class="sub">תרגילים מאז המבדק האחרון: ${S.since} · סך הכול: ${S.total}</p>
  <button class="main alt" data-a="unlock">לפתוח מבדק עכשיו (לבדיקה)</button>
  <div class="c" style="margin-top:16px"><button class="link" data-a="reset">איפוס כל הנתונים</button></div>`}
-function ssave(){S.name=$('#s-name').value.trim();S.email=$('#s-email').value.trim();S.phone=$('#s-phone').value.trim();S.unlockN=+$('#s-n').value;S.level=+$('#s-lv').value;S.auto=+$('#s-auto').value;S.streak=0;S.size=+$('#s-size').value;applySize();save();const m=$('#smsg');m.className='msg ok';m.textContent='נשמר ✓'}
+function ssave(){S.name=$('#s-name').value.trim();S.email=$('#s-email').value.trim();S.phone=$('#s-phone').value.trim();S.unlockN=+$('#s-n').value;S.level=+$('#s-lv').value;S.auto=+$('#s-auto').value;S.deep=+$('#s-deep').value;S.streak=0;S.size=+$('#s-size').value;applySize();save();const m=$('#smsg');m.className='msg ok';m.textContent='נשמר ✓'}
 
 /* ---------- events ---------- */
 const go=f=>{f();scrollTo(0,0)};
@@ -365,13 +366,13 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!
  case 'stest':{ssave();const m=$('#smsg');if(!okHook(S.email)){m.className='msg no';m.textContent='צריך להזין כתובת סקריפט תקינה';break}
   m.className='msg';m.textContent='שולח…';const ok=await post({pairs:[['בדיקה','זהו מייל ניסיון מהאפליקציה אבנר נותן בראש']]});
   m.className='msg'+(ok?' ok':' no');m.textContent=ok?'נשלח ✓ כדאי לבדוק את תיבת הדואר':'לא נשלח. בדקי שהכתובת הועתקה במלואה ושהסקריפט פורסם עם גישה ל־Anyone.';break}
- case 'slink':{ssave();const u=location.origin+location.pathname+'#s='+btoa(unescape(encodeURIComponent(JSON.stringify({name:S.name,email:S.email,phone:S.phone,level:S.level,auto:S.auto,unlockN:S.unlockN,size:S.size}))));
+ case 'slink':{ssave();const u=location.origin+location.pathname+'#s='+btoa(unescape(encodeURIComponent(JSON.stringify({name:S.name,email:S.email,phone:S.phone,level:S.level,auto:S.auto,deep:S.deep,unlockN:S.unlockN,size:S.size}))));
   $('#lbox').textContent=u;const m=$('#smsg');try{await navigator.clipboard.writeText(u);m.className='msg ok';m.textContent='הקישור הועתק ✓ אפשר להדביק ולשלוח'}catch(x){m.className='msg';m.textContent='העתיקי את הקישור שמופיע למטה'}break}
  case 'unlock':S.since=Math.max(S.since,S.unlockN);save();go(home);break;
  case 'reset':app.innerHTML=top('איפוס')+`<p style="font-size:1.15rem">למחוק את כל ההתקדמות וההיסטוריה? (ההגדרות נשמרות)</p><button class="main" style="background:var(--no)" data-a="resetyes">כן, למחוק</button><button class="main alt" data-a="settings">ביטול</button>`;break;
  case 'resetyes':Object.assign(S,{total:0,since:0,pr:Object.assign({},D.pr),hist:[],rdone:[]});save();go(home);break;
  }});
-try{const h=location.hash;if(h.startsWith('#s=')){const o=JSON.parse(decodeURIComponent(escape(atob(h.slice(3)))));['name','email','phone'].forEach(k=>{if(typeof o[k]==='string')S[k]=o[k]});['level','unlockN','size'].forEach(k=>{if(+o[k])S[k]=+o[k]});if(o.auto!==undefined)S.auto=+o.auto;save();history.replaceState(null,'',location.pathname)}}catch(e){}
+try{const h=location.hash;if(h.startsWith('#s=')){const o=JSON.parse(decodeURIComponent(escape(atob(h.slice(3)))));['name','email','phone'].forEach(k=>{if(typeof o[k]==='string')S[k]=o[k]});['level','unlockN','size'].forEach(k=>{if(+o[k])S[k]=+o[k]});if(o.auto!==undefined)S.auto=+o.auto;if(o.deep!==undefined)S.deep=+o.deep;save();history.replaceState(null,'',location.pathname)}}catch(e){}
 applySize();home();flushOut();
 }
 </script>
