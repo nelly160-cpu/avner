@@ -73,7 +73,16 @@ pre{white-space:pre-wrap;font:inherit;font-size:.85rem;margin:8px 0}
 .score{display:grid;gap:10px;margin:16px 0}
 .score div{display:flex;justify-content:space-between;gap:10px;background:var(--pale);border-radius:14px;padding:14px 18px;font-size:1.15rem}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--math);font-size:1.05rem}.brand img{width:40px;height:40px;border-radius:10px}
-.d{background:#8a5a0c}
+.d{background:#8a5a0c}.y{background:#3d6b2f}
+.daybtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:92px;border-radius:24px;background:#f5b800;color:#16232b;font-size:1.5rem;font-weight:800;margin-top:16px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.daybtn.done{background:#e2f5e9;color:#0f5a2f;box-shadow:none;font-size:1.2rem;min-height:70px}
+.week{display:flex;gap:6px;margin:12px 0 4px}.wd{flex:1;text-align:center;background:var(--pale);border-radius:12px;padding:6px 0;font-size:.8rem}
+.wd b{display:block;height:1.5em;font-size:1.1rem;color:var(--ok)}.wd.on{background:#e2f5e9}.wd.now{outline:2px solid var(--math)}
+.photo{display:block;width:100%;max-height:48vh;object-fit:contain;border-radius:18px;margin:8px 0;background:var(--pale)}
+.clock{display:block;width:min(250px,68vw);margin:10px auto}
+.tag{background:#fff;border:3px solid var(--line);border-radius:18px;padding:16px;font-size:1.3rem;line-height:1.7;margin:10px 0;text-align:center}
+.phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.ph{text-align:center;font-size:.85rem}.ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+a.pill{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .holy{font-family:'Frank Ruhl Libre',Georgia,serif;font-size:1.4rem;line-height:2.05}
 .explain{background:#fff6e3;border-inline-start:6px solid #b07a12;border-radius:14px;padding:12px 16px;margin:12px 0;font-size:1.15rem;line-height:1.75}
 .explain b{display:block;color:#7a4f06;margin-bottom:4px}
@@ -118,7 +127,7 @@ const SAYOP={add:'ועוד',sub:'פחות',mul:'כפול',div:'חלקי'};
 
 /* ---------- state ---------- */
 const K='abba-train-v1';
-const D={name:'',email:'',phone:'',unlockN:40,level:1,auto:1,deep:1,streak:0,size:1,total:0,since:0,pr:{mq:0,mo:0,rq:0,ro:0,nq:0,no:0,games:0,learn:0},hist:[],rdone:[]};
+const D={name:'',email:'',phone:'',unlockN:40,level:1,auto:1,deep:1,streak:0,size:1,total:0,since:0,pr:{mq:0,mo:0,rq:0,ro:0,nq:0,no:0,yq:0,yo:0,fq:0,fo:0,games:0,learn:0,days:0},hist:[],rdone:[]};
 let S;
 try{S=Object.assign(JSON.parse(JSON.stringify(D)),JSON.parse(localStorage.getItem(K)||'{}'));S.pr=Object.assign({},D.pr,S.pr)}catch(e){S=JSON.parse(JSON.stringify(D))}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
@@ -153,15 +162,17 @@ function answer(btn,onNext,kind,word){
   else{m.className='msg no';m.textContent='כמעט! נסה שוב'}}}
 
 /* ---------- home ---------- */
-function home(){SAY='';V={};
+function home(){SAY='';V={};AFTER=null;
  const h=new Date().getHours(),g=h<12?'בוקר טוב':h<17?'צהריים טובים':'ערב טוב';
  const left=Math.max(0,S.unlockN-S.since),pct=Math.min(100,Math.round(S.since/S.unlockN*100));
  const wd=new Date().getDay(),lsub=wd===6?'שבת שלום 🕯️':wd===5?'הלכה לשבת':wd===4?'הכנה לשבת: פרשת השבוע':'משנה יומית עם הסבר';
  app.innerHTML=`<div class="brand"><img src="icon.png" alt="">אבנר נותן בראש</div><h1>${g}${S.name?', '+esc(S.name):''}</h1><p class="sub">מה נעשה היום? אפשר לבחור כל דבר, ואין לחץ של זמן.</p>
+ ${(()=>{const dd=(S.days||[]).includes(today());return `<button class="daybtn ${dd?'done':''}" data-a="day">${dd?'✓ תרגלת היום! עוד פעם?':'▶ תרגול של היום'}</button>${week()}`})()}
  <div class="cards">
  <button class="card d" data-a="learn"><span class="ic">📜</span><div><b>הלימוד היומי</b><span>${S.ldate===today()?'✓ למדת היום! ':''}${lsub}</span></div></button>
  <button class="card m" data-a="math"><span class="ic">🔢</span><div><b>חשבון</b><span>חיבור, חיסור, כפל וחילוק</span></div></button>
  <button class="card r" data-a="read"><span class="ic">📖</span><div><b>עברית</b><span>קטע קצר ושאלות עליו</span></div></button>
+ <button class="card y" data-a="yomyom"><span class="ic">🕐</span><div><b>יומיום</b><span>שעון, כסף, ימים ושלטים</span></div></button>
  <button class="card g" data-a="games"><span class="ic">🧩</span><div><b>משחקים לראש</b><span>זיכרון ומציאת מילים</span></div></button>
  ${left?`<button class="card locked" data-a="lockinfo"><span class="ic">🔒</span><div style="flex:1"><b>תרגול מסכם</b><span>עוד ${left} תרגילים והתרגול המסכם ייפתח</span><div class="bar"><i style="width:${pct}%"></i></div></div></button>`
  :`<button class="card t" data-a="test"><span class="ic">⭐</span><div><b>תרגול מסכם</b><span>התרגול המסכם פתוח! אפשר להתחיל</span></div></button>`}
@@ -206,7 +217,8 @@ function rq(){const t=TEXTS[V.ti];
 function games(){SAY='';
  app.innerHTML=top('משחקים לראש')+`<div class="cards">
  <button class="card g" data-a="memstart"><span class="ic">🃏</span><div><b>משחק זיכרון</b><span>למצוא זוגות של קלפים</span></div></button>
- <button class="card r" data-a="nstart"><span class="ic">🗣️</span><div><b>איך קוראים לזה?</b><span>רואים תמונה ומוצאים את השם</span></div></button></div>
+ <button class="card r" data-a="nstart"><span class="ic">🗣️</span><div><b>איך קוראים לזה?</b><span>רואים תמונה ומוצאים את השם</span></div></button>
+ <button class="card m" data-a="who"><span class="ic">👨‍👩‍👧</span><div><b>מי זה?</b><span>תמונות של המשפחה</span></div></button></div>
  <div class="note">💡 במשחק "איך קוראים לזה" כדאי לנסות לומר את המילה בקול לפני שבוחרים. אם קשה, יש כפתור רמז.</div>`}
 function memstart(){const np=S.level===1?4:6,items=shuf(NAMES).slice(0,np);
  V={cards:shuf([...items,...items]).map(x=>({e:x[0],w:x[1],st:0})),open:[],moves:0,found:0,np,lock:false};mrender()}
@@ -267,7 +279,7 @@ function tfinish(){
   ['שיום תמונות',`${of(rec.n)} נכונות. זמן ממוצע: ${n.avg} שניות. רמזים: ${n.hints}`]];
  if(p)rec.pairs.push(['לעומת התרגול המסכם הקודם',`חשבון: ${of(p.m)} ← ${of(rec.m)}; קריאה: ${of(p.r)} ← ${of(rec.r)}; שיום: ${of(p.n)} ← ${of(rec.n)}`]);
  rec.pairs.push(['טעויות',wr.length?wr.map(w=>w.k==='m'?`${w.label} – ענה ${w.given} (נכון: ${w.right})`:w.k==='r'?`"${w.label}" – ענה "${w.given}" (נכון: "${w.right}")`:`${w.label} – בחר "${w.given}" (נכון: "${w.right}")`).join('; '):'אין']);
- rec.pairs.push(['תרגול מאז התרגול המסכם הקודם',`${S.since} תרגילים. חשבון: ${pr.mq} (${pct(pr.mo,pr.mq)} נכון בניסיון ראשון); קריאה: ${pr.rq} (${pct(pr.ro,pr.rq)}); שיום: ${pr.nq} (${pct(pr.no,pr.nq)}); משחקי זיכרון: ${pr.games}; ימי לימוד יומי: ${pr.learn||0}`]);
+ rec.pairs.push(['תרגול מאז התרגול המסכם הקודם',`${S.since} תרגילים. חשבון: ${pr.mq} (${pct(pr.mo,pr.mq)} נכון בניסיון ראשון); קריאה: ${pr.rq} (${pct(pr.ro,pr.rq)}); שיום: ${pr.nq} (${pct(pr.no,pr.nq)}); יומיום: ${pr.yq||0} (${pct(pr.yo||0,pr.yq||0)}); תמונות משפחה: ${pr.fq||0} (${pct(pr.fo||0,pr.fq||0)}); משחקי זיכרון: ${pr.games}; ימי לימוד יומי: ${pr.learn||0}; ימים עם "תרגול של היום": ${pr.days||0}`]);
  rec.pairs.push(['הערה','סיכום מספרי של תרגול בלבד. אינו אבחון ואינו הערכה רפואית.']);
  rec.text=rec.pairs.map(([k,v])=>`${k}: ${v}`).join('\n');
  S.hist.push(rec);S.total+=V.res.length;S.since=0;S.pr=Object.assign({},D.pr);save();
@@ -287,7 +299,7 @@ async function post(rec){if(!okHook(S.email))return false;
 async function flushOut(){let ch=false;for(const r of S.hist)if(!r.sent&&okHook(S.email)){r.sent=await post(r);ch=ch||r.sent}if(ch)save()}
 
 /* ---------- daily learning ---------- */
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const today=()=>ymd(new Date());
 const flat=a=>Array.isArray(a)?a.flatMap(flat):[a];
 const stripH=x=>String(x).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').trim();
 async function learn(){SAY='';const g={k:'learn'};V=g;
@@ -296,7 +308,7 @@ async function learn(){SAY='';const g={k:'learn'};V=g;
  let L=null;try{const r=await fetch('daily/'+today()+'.json',{cache:'no-store'});if(r.ok)L=await r.json()}catch(e){}
  if(!L){try{const c=await fetch('https://www.sefaria.org/api/calendars').then(r=>r.json());const m=c.calendar_items.find(i=>i.title.en==='Daily Mishnah');if(m)L={type:'mishna',title:'משנה יומית',sub:m.displayValue.he,ref:m.ref}}catch(e){}}
  if(V!==g)return;
- if(!L){app.innerHTML=top('הלימוד היומי')+'<p class="c" style="font-size:1.2rem">לא הצלחתי לטעון את הלימוד. כדאי לבדוק שיש אינטרנט ולנסות שוב.</p><button class="main" data-a="learn">לנסות שוב</button>';return}
+ if(!L){app.innerHTML=top('הלימוד היומי')+'<p class="c" style="font-size:1.2rem">לא הצלחתי לטעון את הלימוד. כדאי לבדוק שיש אינטרנט ולנסות שוב.</p><button class="main" data-a="learn">לנסות שוב</button>'+(AFTER?'<button class="main alt" data-a="lskip">לדלג ולהמשיך</button>':'');return}
  let text='';if(L.ref){try{const t=await fetch('https://www.sefaria.org/api/v3/texts/'+encodeURIComponent(L.ref)+'?version=hebrew').then(r=>r.json());text=flat(t.versions[0].text).map(stripH).filter(Boolean).join('\n\n')}catch(e){}}
  if(V!==g)return;g.L=L;g.text=text;g.qi=0;g.ok=0;lrender()}
 function lrender(){const L=V.L,text=V.text,qs=L.q||[];SAY=[L.explain||'',text].filter(Boolean).join('. ');
@@ -305,8 +317,103 @@ function lrender(){const L=V.L,text=V.text,qs=L.q||[];SAY=[L.explain||'',text].f
 function lq(){const q=V.L.q[V.qi];if(!q)return ldone();V.tries=0;V.lock=false;SAY=q[0];
  const opts=shuf(q.slice(1).map((o,k)=>[o,k===0]));
  app.innerHTML=top('')+`<h2>${esc(V.L.title)}</h2><p class="q">שאלה ${V.qi+1} מתוך ${V.L.q.length}: ${esc(q[0])}</p><div class="list">${opts.map(([o,c])=>`<button class="opt tx" data-a="lans" ${c?'data-correct="1"':''}>${esc(o)}</button>`).join('')}</div>`+msg+'<button class="main alt" data-a="lback">לחזור לטקסט</button>'}
-function ldone(){SAY='';if(S.ldate!==today()){S.ldate=today();S.pr.learn++;count(null,false,3)}save();
+function ldone(){SAY='';if(S.ldate!==today()){S.ldate=today();S.pr.learn++;count(null,false,3)}save();if(AFTER){const f=AFTER;AFTER=null;return f()}
  app.innerHTML=top('')+`<div class="emo">📜</div><h1 class="c">יישר כוח!</h1><p class="c" style="font-size:1.2rem">סיימת את הלימוד של היום.</p><button class="main" data-a="home">חזרה למסך הראשי</button>`}
+
+/* ---------- storage on device (photos, audio) ---------- */
+const IDB=(()=>{let p=null;const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('avner',1);r.onupgradeneeded=()=>{r.result.createObjectStore('photos',{keyPath:'id'});r.result.createObjectStore('audio',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+ const tx=async(st,mode,fn)=>{const db=await open();return new Promise((res,rej)=>{const t=db.transaction(st,mode);const q=fn(t.objectStore(st));t.oncomplete=()=>res(q.result);t.onerror=()=>rej(t.error)})};
+ return{all:st=>tx(st,'readonly',s=>s.getAll()),put:(st,v)=>tx(st,'readwrite',s=>s.put(v)),del:(st,id)=>tx(st,'readwrite',s=>s.delete(id))}})();
+const purl=new Map();const urlOf=p=>{if(!purl.has(p.id))purl.set(p.id,URL.createObjectURL(p.blob));return purl.get(p.id)};
+let PH=[];async function loadPhotos(){try{PH=await IDB.all('photos')}catch(e){PH=[]}return PH}
+async function shrink(file){const url=URL.createObjectURL(file);const img=new Image();await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src=url});
+ const sc=Math.min(1,800/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);return await new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
+
+/* ---------- generic multiple-choice items ---------- */
+let AFTER=null;
+function runItems(items,title,onEnd){V={items,i:0,ok:0,title,onEnd};itemNext()}
+function itemNext(){if(V.i>=V.items.length)return V.onEnd(V.ok,V.items.length);const it=V.items[V.i];V.tries=0;V.lock=false;V.w=it.word;SAY=it.say||'';
+ app.innerHTML=top(V.title)+dots(V.i,V.items.length)+it.head+(it.hint?hintRow:'')+`<div class="${it.grid?'grid2':'list'}">${shuf(it.opts).map(([o,c])=>`<button class="opt ${it.grid?'':it.k==='r'?'tx':'tx cn'}" data-a="ians" ${c?'data-correct="1"':''}>${o}</button>`).join('')}</div>`+msg;scrollTo(0,0)}
+const mathItem=q=>({k:'m',head:`<div class="big">${q.txt}</div>`,say:q.say,grid:1,opts:q.opts.map(o=>[o,o===q.ans])});
+const nameItem=([e,w])=>({k:'n',head:`<div class="emo">${e}</div><p class="c">נסה לומר את השם בקול, ואז לבחור:</p>`,hint:1,word:w,opts:nameOpts(w).map(o=>[o,o===w])});
+function photoItem(p,list){const names=[...new Set(list.map(x=>x.name))].filter(n=>n!==p.name);
+ return{k:'f',head:`<img class="photo" src="${urlOf(p)}" alt=""><p class="c">מי זה? נסה לומר את השם בקול, ואז לבחור:</p>`,hint:1,word:p.name,opts:[[esc(p.name),1],...shuf(names).slice(0,2).map(n=>[esc(n),0])]}}
+
+/* ---------- everyday practice ---------- */
+const DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const pick=a=>a[R(a.length)],LT=s=>`<span dir="ltr">${s}</span>`;
+function clockSvg(h,m){const hand=(deg,len,w,c)=>{const r=(deg-90)*Math.PI/180;return `<line x1="100" y1="100" x2="${(100+len*Math.cos(r)).toFixed(1)}" y2="${(100+len*Math.sin(r)).toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`};
+ let t='';for(let i=1;i<=12;i++){const r=(i*30-90)*Math.PI/180;t+=`<text x="${(100+76*Math.cos(r)).toFixed(1)}" y="${(107+76*Math.sin(r)).toFixed(1)}" text-anchor="middle" font-size="20" font-weight="700" fill="#16232b">${i}</text>`}
+ return `<svg class="clock" viewBox="0 0 200 200" aria-label="שעון"><circle cx="100" cy="100" r="96" fill="#fff" stroke="#16232b" stroke-width="5"/>${t}${hand(((h%12)+m/60)*30,46,9,'#16232b')}${hand(m*6,72,5,'#0e6b74')}<circle cx="100" cy="100" r="7" fill="#16232b"/></svg>`}
+function yClock(){const mins=S.level===1?[0,30]:S.level===2?[0,15,30,45]:[0,5,10,15,20,25,30,35,40,45,50,55];const h=ri(1,12),m=pick(mins),k=(a,b)=>a+':'+b,o=[[h,m]];
+ for(const c of [[(m/5)||12,(h*5)%60],[h%12+1,m],[(h+10)%12+1,m]])if(o.length<3&&!o.some(x=>k(...x)===k(...c)))o.push(c);
+ return{k:'y',head:clockSvg(h,m)+'<p class="q c">מה השעה בשעון?</p>',say:'מה השעה בשעון?',opts:o.map((x,i)=>[LT(x[0]+':'+String(x[1]).padStart(2,'0')),i===0])}}
+function yMoney(){let pay,price;if(S.level===1){pay=pick([20,50]);price=ri(3,pay-2)}else if(S.level===2){pay=pick([50,100]);price=ri(11,pay-3)}else{pay=pick([100,200]);price=ri(21,pay-5)+(R(2)?.5:0)}
+ const f=x=>(Number.isInteger(x)?x:x.toFixed(2))+' ₪',ans=+(pay-price).toFixed(2),set=new Set([ans]);
+ for(const c of shuf([ans+1,ans-1,ans+10,ans-10,ans+5]))if(c>0&&set.size<3)set.add(+c.toFixed(2));
+ return{k:'y',head:`<div class="tag">🧾 קנית ב־<b>${LT(f(price))}</b><br>💵 שילמת בשטר של <b>${LT(pay+' ₪')}</b></div><p class="q c">כמה עודף תקבל?</p>`,say:`קנית ב ${price} שקלים, ושילמת ב ${pay}. כמה עודף תקבל?`,opts:[...set].map((o,i)=>[LT(f(o)),i===0])}}
+function yDate(){const t=new Date().getDay(),k=R(4),d=R(7);let q,ans;
+ if(k===0){q='איזה יום היום?';ans=t}else if(k===1){q=`איזה יום בא אחרי יום ${DAYS[d]}?`;ans=(d+1)%7}
+ else if(k===2){q=`איזה יום היה לפני יום ${DAYS[d]}?`;ans=(d+6)%7}else{const n=ri(2,4);q=`היום יום ${DAYS[d]}. איזה יום יהיה בעוד ${n} ימים?`;ans=(d+n)%7}
+ const set=new Set([ans]);for(const c of shuf([1,2,3,5,6].map(x=>(ans+x)%7)))if(set.size<3)set.add(c);
+ return{k:'y',head:`<div class="emo" style="font-size:4.5rem">📅</div><p class="q c">${q}</p>`,say:q,opts:[...set].map((o,i)=>[`יום ${DAYS[o]}`,i===0])}}
+const SIGNS=[
+[`🏪 בית מרקחת<br>א׳–ה׳: ${LT('08:00–20:00')}<br>ו׳: ${LT('08:00–14:00')}<br>שבת: סגור`,'עד איזו שעה פתוח ביום שישי?','14:00','20:00','08:00'],
+[`🥛 חלב, 1 ליטר<br><b>${LT('6.90 ₪')}</b>`,'כמה עולה ליטר חלב?','6.90 ₪','1 ₪','10 ₪'],
+[`🍞 מבצע!<br>2 לחמים ב־<b>${LT('12 ₪')}</b>`,'כמה עולים 2 לחמים במבצע?','12 ₪','2 ₪','24 ₪'],
+['🚌 קו 12 – לתחנה המרכזית<br>מגיע בעוד <b>7 דקות</b>','בעוד כמה דקות מגיע האוטובוס?','7 דקות','12 דקות','70 דקות'],
+[`📅 תזכורת: תור למרפאת השיניים<br>יום שני, ${LT('10:30')}`,'באיזה יום התור?','יום שני','יום שלישי','יום ראשון'],
+['🅿️ חניה מותרת עד שעתיים','כמה זמן מותר לחנות?','עד שעתיים','כל היום','חצי שעה'],
+['🛒 קופה מהירה<br>עד 10 מוצרים','כמה מוצרים מותר להביא לקופה המהירה?','עד 10','עד 100','מוצר אחד'],
+['📱 הודעה:<br>"אני מחכה לך למטה, ליד הכניסה"','איפה מחכים לך?','למטה, ליד הכניסה','בקומה השלישית','בחניה'],
+['🏢 קומה 2: מרפאת עיניים<br>קומה 3: מעבדה','באיזו קומה המעבדה?','קומה 3','קומה 2','קומה 1'],
+['📮 הדואר סגור ביום רביעי אחר הצהריים','מתי הדואר סגור?','ביום רביעי אחר הצהריים','ביום ראשון בבוקר','כל השבוע'],
+[`🍅 עגבניות<br><b>${LT('5.90 ₪')}</b> לקילו`,'כמה עולה קילו עגבניות?','5.90 ₪','9.50 ₪','1 ₪'],
+['⚠️ המעלית בתיקון.<br>נא להשתמש במדרגות','מה צריך לעשות?','לעלות במדרגות','לחכות למעלית','ללכת הביתה'],
+[`🏦 הבנק פתוח היום עד ${LT('13:00')}`,'עד מתי הבנק פתוח היום?','13:00','18:00','10:00'],
+['🍽️ ארוחת שבת אצל סבתא<br>יום שישי בערב','מתי הארוחה?','יום שישי בערב','יום ראשון בבוקר','יום רביעי בצהריים']];
+function ySign(){const s=pick(SIGNS);return{k:'y',head:`<div class="tag">${s[0]}</div><p class="q c">${s[1]}</p>`,say:s[0].replace(/<[^>]+>/g,' ')+'. '+s[1],opts:[[LT(s[2]),1],[LT(s[3]),0],[LT(s[4]),0]]}}
+const YK={clock:['🕐','שעון',yClock],money:['💰','כסף ועודף',yMoney],date:['📅','ימים בשבוע',yDate],sign:['🪧','קריאת שלטים והודעות',ySign]};
+const yItems=(kind,n)=>{const ks=Object.keys(YK);return Array.from({length:n},()=>YK[kind==='mix'?pick(ks):kind][2]())};
+function yomyom(){SAY='';app.innerHTML=top('יומיום')+`<p class="sub">תרגול של דברים שפוגשים כל יום.</p><div class="list">${Object.entries(YK).map(([k,v])=>`<button class="opt tx" data-a="ystart" data-v="${k}">${v[0]}&nbsp;&nbsp;${v[1]}</button>`).join('')}<button class="opt tx" data-a="ystart" data-v="mix">🔀&nbsp;&nbsp;הכול מעורב</button></div>`}
+function ystart(kind){runItems(yItems(kind,8),'יומיום',(ok,n)=>finished('כל הכבוד!',ok,n,'yagain','עוד סיבוב'));V.yk=kind}
+
+/* ---------- family ---------- */
+async function who(){SAY='';const g={};V=g;await loadPhotos();if(V!==g)return;
+ if(new Set(PH.map(p=>p.name)).size<3){app.innerHTML=top('מי זה?')+`<div class="emo">👨‍👩‍👧</div><p class="c" style="font-size:1.15rem">כדי לשחק צריך תמונות של לפחות 3 אנשים שונים.<br>מוסיפים אותן בהגדרות, ב"תמונות והקלטות של המשפחה".</p><button class="main" data-a="family">להוספת תמונות</button>`;return}
+ runItems(shuf(PH).slice(0,8).map(p=>photoItem(p,PH)),'מי זה?',(ok,n)=>finished('כל הכבוד!',ok,n,'who','עוד סיבוב'))}
+let REC=null;
+async function family(){SAY='';const g={};V=g;let ph=[],au=[];try{ph=await IDB.all('photos');au=await IDB.all('audio')}catch(e){}
+ if(V!==g)return;
+ app.innerHTML=top('תמונות והקלטות של המשפחה')+`<p class="sub">הכול נשמר רק בטלפון הזה, ולא עולה לאינטרנט.</p>
+ <h2>📷 תמונות למשחק "מי זה?"</h2>
+ <div class="set"><label for="f-name">השם שיופיע כתשובה (למשל: נלי, רוני, סבתא)</label><input id="f-name" placeholder="השם"><label for="f-file">בחירת תמונה</label><input id="f-file" type="file" accept="image/*"></div>
+ <button class="main" data-a="addph">הוספת התמונה</button><p class="msg" id="fmsg"></p>
+ <div class="phs">${ph.map(p=>`<div class="ph"><img src="${urlOf(p)}" alt=""><span>${esc(p.name)}</span><button class="link" data-a="delph" data-v="${esc(p.id)}">מחיקה</button></div>`).join('')||'<p class="sub">עדיין אין תמונות.</p>'}</div>
+ <h2>🎙️ הודעות עידוד</h2><p class="sub">מושמעות בסוף "תרגול של היום". אפשר להקליט כאן, או לבחור קובץ שמע.</p>
+ <div class="set"><label for="a-who">ממי ההודעה?</label><input id="a-who" placeholder="למשל: הנכדים" value="${REC?esc(REC.who):''}"></div>
+ <button class="main" ${REC?'style="background:var(--no)"':''} data-a="rec">${REC?'⏹ לעצור ולשמור':'🎙️ להקליט הודעה'}</button>
+ <div class="set"><label for="a-file">או לבחור קובץ שמע</label><input id="a-file" type="file" accept="audio/*"></div><button class="main alt" data-a="addau">הוספת הקובץ</button><p class="msg" id="amsg"></p>
+ ${au.map(a=>`<div class="row" style="align-items:center"><button class="pill" data-a="playau" data-v="${esc(a.id)}">▶ ${esc(a.who||'הודעה')}</button><button class="link" data-a="delau" data-v="${esc(a.id)}">מחיקה</button></div>`).join('')||'<p class="sub">עדיין אין הודעות.</p>'}`}
+async function playAudio(id){try{const a=(await IDB.all('audio')).find(x=>x.id===id);if(a){const u=new Audio(URL.createObjectURL(a.blob));await u.play()}}catch(e){}}
+
+/* ---------- today's practice ---------- */
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function week(){const L='אבגדהוש';let h='';for(let k=6;k>=0;k--){const d=new Date();d.setDate(d.getDate()-k);const done=(S.days||[]).includes(ymd(d)),sat=d.getDay()===6;
+ h+=`<div class="wd ${done?'on':''}${k===0?' now':''}"><b>${done?'✓':sat?'🕯️':''}</b><span>${k===0?'היום':L[d.getDay()]+'׳'}</span></div>`}return `<div class="week">${h}</div>`}
+async function day(){SAY='';const g={};V=g;const items=[];
+ for(let i=0;i<4;i++)items.push(mathItem(genQ('mix',S.level)));
+ const t=TEXTS[(S.dread||0)%TEXTS.length];S.dread=(S.dread||0)+1;save();
+ t.q.slice(0,2).forEach(q=>items.push({k:'r',head:`<h2>${t.t}</h2><div class="text">${t.b}</div><p class="q">${q[0]}</p>`,say:t.b+'. '+q[0],opts:[[q[1],1],[q[2],0],[q[3],0]]}));
+ items.push(...yItems('mix',3));await loadPhotos();
+ if(new Set(PH.map(p=>p.name)).size>=3)shuf(PH).slice(0,3).forEach(p=>items.push(photoItem(p,PH)));else shuf(NAMES).slice(0,3).forEach(x=>items.push(nameItem(x)));
+ if(V!==g)return;const start=()=>runItems(items,'תרגול של היום',dayEnd);
+ if(new Date().getDay()!==6&&S.ldate!==today()){AFTER=start;learn()}else start()}
+async function dayEnd(ok,n){if(!S.days)S.days=[];if(!S.days.includes(today())){S.days.push(today());S.pr.days=(S.pr.days||0)+1}S.days=S.days.slice(-60);save();SAY='';
+ let au=[];try{au=await IDB.all('audio')}catch(e){}V={au};
+ app.innerHTML=top('')+`<div class="emo">🌟</div><h1 class="c">סיימת את התרגול של היום!</h1><p class="c" style="font-size:1.2rem">ענית נכון בניסיון הראשון על ${ok} מתוך ${n}</p>${week()}
+ ${au.length?'<button class="main" style="background:#f5b800;color:#16232b" data-a="cheer">🎧 הודעה מהמשפחה</button>':''}<button class="main alt" data-a="home">חזרה למסך הראשי</button>`;scrollTo(0,0)}
 
 /* ---------- settings ---------- */
 function settings(){SAY='';
@@ -319,7 +426,10 @@ function settings(){SAY='';
  <label for="s-auto">התאמת רמה אוטומטית</label><select id="s-auto"><option value="1" ${S.auto?'selected':''}>כן – הרמה עולה אחרי שני סיבובים של 9 מתוך 10 ומעלה, ויורדת אחרי סיבוב של 5 מתוך 10 ומטה</option><option value="0" ${S.auto?'':'selected'}>לא – הרמה קבועה</option></select>
  <label for="s-deep">קול ההקראה</label><select id="s-deep"><option value="1" ${S.deep?'selected':''}>עמוק יותר</option><option value="0" ${S.deep?'':'selected'}>רגיל</option></select>
  <label for="s-size">גודל האותיות</label><select id="s-size">${['רגיל','גדול','גדול מאוד'].map((l,i)=>`<option value="${i+1}" ${S.size===i+1?'selected':''}>${l}</option>`).join('')}</select></div>
- <button class="main" data-a="ssave">שמירה</button><p class="msg" id="smsg"></p>
+ <button class="main" data-a="ssave">שמירה</button>
+ <button class="main alt" data-a="family">📷🎙️ תמונות והקלטות של המשפחה</button>
+ <h2>⏰ תזכורת יומית</h2><p class="sub">פותחים את אחד הקישורים בטלפון של אבא, ב־Safari, ובוחרים "הוסף הכול". התזכורת תופיע בימים א׳–ו׳.</p>
+ <div class="row"><a class="pill" href="reminder-0900.ics">${LT('09:00')}</a><a class="pill" href="reminder-1000.ics">${LT('10:00')}</a><a class="pill" href="reminder-1700.ics">${LT('17:00')}</a></div><p class="msg" id="smsg"></p>
  <button class="main alt" data-a="stest">לשלוח מייל ניסיון</button>
  <button class="main alt" data-a="slink">ליצור קישור הגדרה לטלפון אחר</button><p class="sub" id="lbox" style="overflow-wrap:anywhere;direction:ltr;text-align:left"></p>
  <div class="note">הסיכומים נשלחים דרך סקריפט בחשבון Google שלך, מה־Gmail שלך אלייך, ונרשמים גם בגיליון Google. סיכום שלא נשלח יישלח בפעם הבאה שהאפליקציה נפתחת.</div>
@@ -337,6 +447,24 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!
  case 'home':try{speechSynthesis.cancel()}catch(x){}go(home);break;
  case 'say':speak(SAY);break;
  case 'learn':go(learn);break;
+ case 'lskip':{const f=AFTER;AFTER=null;if(f)f();break}
+ case 'day':go(day);break;
+ case 'ians':answer(b,()=>{V.i++;itemNext()},V.items[V.i].k,V.items[V.i].hint?V.items[V.i].word:null);break;
+ case 'yomyom':go(yomyom);break;
+ case 'ystart':go(()=>ystart(v));break;
+ case 'yagain':go(()=>ystart(V.yk));break;
+ case 'who':go(who);break;
+ case 'family':go(family);break;
+ case 'addph':{const m=$('#fmsg'),name=$('#f-name').value.trim(),file=$('#f-file').files[0];if(!name||!file){m.className='msg no';m.textContent='צריך לכתוב שם ולבחור תמונה';break}
+  m.className='msg';m.textContent='שומר…';try{const blob=await shrink(file);await IDB.put('photos',{id:String(Date.now()),name,blob});family()}catch(x){m.className='msg no';m.textContent='לא הצלחתי לשמור את התמונה'}break}
+ case 'delph':await IDB.del('photos',v);family();break;
+ case 'rec':{if(REC){REC.mr.stop();break}const who2=$('#a-who').value.trim();try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const mr=new MediaRecorder(st),ch=[];
+  mr.ondataavailable=x=>ch.push(x.data);mr.onstop=async()=>{st.getTracks().forEach(t=>t.stop());const blob=new Blob(ch,{type:mr.mimeType||'audio/mp4'});const w=REC.who;REC=null;await IDB.put('audio',{id:String(Date.now()),who:w,blob});family()};
+  mr.start();REC={mr,who:who2};family()}catch(x){const m=$('#amsg');m.className='msg no';m.textContent='לא הצלחתי להפעיל את המיקרופון. אפשר לבחור קובץ שמע במקום.'}break}
+ case 'addau':{const m=$('#amsg'),file=$('#a-file').files[0];if(!file){m.className='msg no';m.textContent='צריך לבחור קובץ שמע';break}await IDB.put('audio',{id:String(Date.now()),who:$('#a-who').value.trim(),blob:file});family();break}
+ case 'playau':playAudio(v);break;
+ case 'delau':await IDB.del('audio',v);family();break;
+ case 'cheer':{const a=V.au[R(V.au.length)];try{new Audio(URL.createObjectURL(a.blob)).play()}catch(x){}break}
  case 'lq':go(lq);break;
  case 'lback':go(lrender);break;
  case 'ldone':go(ldone);break;
@@ -354,7 +482,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!
  case 'mc':mclick(+v);break;
  case 'nstart':go(nstart);break;
  case 'nans':answer(b,()=>{V.i++;nq()},'n',V.w);break;
- case 'hint1':V.hint++;$('#hint').textContent=`המילה מתחילה באות ${V.w[0]}`;break;
+ case 'hint1':V.hint++;$('#hint').textContent=`מתחיל באות ${V.w[0]}`;break;
  case 'hint2':V.hint++;speak(V.w);break;
  case 'lockinfo':go(lockinfo);break;
  case 'test':go(test);break;
