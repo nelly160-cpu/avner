@@ -77,7 +77,7 @@ pre{white-space:pre-wrap;font:inherit;font-size:.85rem;margin:8px 0}
 .daybtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:92px;border-radius:24px;background:#f5b800;color:#16232b;font-size:1.5rem;font-weight:800;margin-top:16px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .daybtn.done{background:#e2f5e9;color:#0f5a2f;box-shadow:none;font-size:1.2rem;min-height:70px}
 .week{display:flex;gap:6px;margin:12px 0 4px}.wd{flex:1;text-align:center;background:var(--pale);border-radius:12px;padding:6px 0;font-size:.8rem}
-.wd b{display:block;height:1.5em;font-size:1.1rem;color:var(--ok)}.wd.on{background:#e2f5e9}.wd.now{outline:2px solid var(--math)}
+.wd b{display:block;height:1.5em;font-size:1.1rem;color:var(--ok)}.wd.on{background:#e2f5e9}.wd.now{outline:2px solid var(--math)}.wd.fut{opacity:.5}
 .photo{display:block;width:100%;max-height:48vh;object-fit:contain;border-radius:18px;margin:8px 0;background:var(--pale)}
 .clock{display:block;width:min(250px,68vw);margin:10px auto}
 .tag{background:#fff;border:3px solid var(--line);border-radius:18px;padding:16px;font-size:1.3rem;line-height:1.7;margin:10px 0;text-align:center}
@@ -400,8 +400,8 @@ async function playAudio(id){try{const a=(await IDB.all('audio')).find(x=>x.id==
 
 /* ---------- today's practice ---------- */
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-function week(){const L='אבגדהוש';let h='';for(let k=6;k>=0;k--){const d=new Date();d.setDate(d.getDate()-k);const done=(S.days||[]).includes(ymd(d)),sat=d.getDay()===6;
- h+=`<div class="wd ${done?'on':''}${k===0?' now':''}"><b>${done?'✓':sat?'🕯️':''}</b><span>${k===0?'היום':L[d.getDay()]+'׳'}</span></div>`}return `<div class="week">${h}</div>`}
+function week(){const L='אבגדהוש',now=new Date(),t=ymd(now);let h='';for(let i=0;i<7;i++){const d=new Date(now);d.setDate(now.getDate()-now.getDay()+i);const k=ymd(d),done=(S.days||[]).includes(k);
+ h+=`<div class="wd ${done?'on':''}${k===t?' now':''}${k>t?' fut':''}"><b>${done?'✓':i===6?'🕯️':''}</b><span>${L[i]}׳</span></div>`}return `<div class="week">${h}</div>`}
 async function day(){SAY='';const g={};V=g;const items=[];
  for(let i=0;i<4;i++)items.push(mathItem(genQ('mix',S.level)));
  const t=TEXTS[(S.dread||0)%TEXTS.length];S.dread=(S.dread||0)+1;save();
